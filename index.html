@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- =========================================================================
+       PRIMARY METADATA & SEO (Pre-configured for https://epsilx.com)
+       ========================================================================= -->
+  <title>EpsilX — Robotics, Physical AI, and Agentic AI at the Small Scale</title>
+  <meta name="description" content="EpsilX develops compact, resource-efficient autonomous systems—bridging robotics, physical AI, and agentic intelligence at the small scale." />
+  <meta name="author" content="EpsilX" />
+  <link rel="canonical" href="https://epsilx.com/" />
+
+  <!-- =========================================================================
+       FAVICON
+       NOTE: Once your design agency delivers epsilx-Icon.svg, you can replace
+       this inline data-URI favicon with:
+       <link rel="icon" type="image/svg+xml" href="/assets/epsilx-Icon.svg" />
+       ========================================================================= -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141413'/%3E%3Ctext x='25' y='41' font-family='Georgia, serif' font-style='italic' font-size='36' fill='%23FAF9F6' text-anchor='middle'%3E%CE%B5%3C/text%3E%3Ctext x='45' y='51' font-family='Georgia, serif' font-style='italic' font-size='19' fill='%2306B6D4' text-anchor='middle'%3Ex%3C/text%3E%3C/svg%3E" />
+
+  <!-- =========================================================================
+       OPENGRAPH & SOCIAL METADATA
+       NOTE: Once your design agency delivers epsilx-Social Media_OG-Card.png
+       (1200x630), place it at /assets/epsilx-OG-Card.png and uncomment the
+       og:image and twitter:image tags below.
+       ========================================================================= -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://epsilx.com/" />
+  <meta property="og:title" content="EpsilX — Robotics, Physical AI, and Agentic AI at the Small Scale" />
+  <meta property="og:description" content="Compact, resource-efficient autonomous systems capable of perceiving, reasoning, and acting reliably in unstructured physical environments." />
+  <!-- <meta property="og:image" content="https://epsilx.com/assets/epsilx-OG-Card.png" /> -->
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://epsilx.com/" />
+  <meta name="twitter:title" content="EpsilX — Robotics, Physical AI, and Agentic AI at the Small Scale" />
+  <meta name="twitter:description" content="Compact, resource-efficient autonomous systems capable of perceiving, reasoning, and acting reliably in unstructured physical environments." />
+  <!-- <meta name="twitter:image" content="https://epsilx.com/assets/epsilx-OG-Card.png" /> -->
+
+  <!-- =========================================================================
+       TYPOGRAPHY (Unified STIX Two Text mathematical serif with system fallbacks)
+       ========================================================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS — LIGHT (ARCHIVAL PAPER) & DARK (OBSIDIAN)
+       ========================================================================= */
+    :root {
+      --bg: #FAF9F6;
+      --bg-surface: #F4F3EE;
+      --text-primary: #141413;
+      --text-secondary: #63635E;
+      --border: #E5E4DE;
+      --accent: #124ED8;
+      --accent-soft: rgba(18, 78, 216, 0.08);
+      --canvas-bg: #F6F5F0;
+      --canvas-grid: rgba(20, 20, 19, 0.06);
+      --canvas-axis: rgba(20, 20, 19, 0.16);
+      --canvas-trail: rgba(18, 78, 216, 0.28);
+      --canvas-target: #124ED8;
+      --canvas-agent: #141413;
+      --canvas-error: rgba(18, 78, 216, 0.55);
+
+      /* Nexus 3-circle bubble tokens (Light) */
+      --bubble-rd-start: rgba(18, 78, 216, 0.24);
+      --bubble-rd-end: rgba(18, 78, 216, 0.05);
+      --bubble-rd-stroke: rgba(18, 78, 216, 0.42);
+
+      --bubble-eng-start: rgba(13, 148, 136, 0.24);
+      --bubble-eng-end: rgba(13, 148, 136, 0.05);
+      --bubble-eng-stroke: rgba(13, 148, 136, 0.42);
+
+      --bubble-inn-start: rgba(99, 102, 241, 0.24);
+      --bubble-inn-end: rgba(99, 102, 241, 0.05);
+      --bubble-inn-stroke: rgba(99, 102, 241, 0.42);
+
+      --bubble-gloss: rgba(255, 255, 255, 0.65);
+      --medallion-bg: #FAF9F6;
+      --medallion-stroke: #124ED8;
+      --medallion-glow: rgba(18, 78, 216, 0.22);
+
+      --font-serif: "STIX Two Text", Georgia, "Times New Roman", serif;
+      --font-sans: "STIX Two Text", Georgia, "Times New Roman", serif;
+      --font-mono: "STIX Two Text", Georgia, "Times New Roman", serif;
+
+      --max-width: 740px;
+      --radius: 6px;
+      --transition: 180ms ease;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B0F19;
+      --bg-surface: #111827;
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --border: #1E293B;
+      --accent: #06B6D4;
+      --accent-soft: rgba(6, 182, 212, 0.10);
+      --canvas-bg: #0E1422;
+      --canvas-grid: rgba(241, 245, 249, 0.05);
+      --canvas-axis: rgba(241, 245, 249, 0.15);
+      --canvas-trail: rgba(6, 182, 212, 0.30);
+      --canvas-target: #06B6D4;
+      --canvas-agent: #F1F5F9;
+      --canvas-error: rgba(6, 182, 212, 0.60);
+
+      /* Nexus 3-circle bubble tokens (Dark) */
+      --bubble-rd-start: rgba(56, 189, 248, 0.28);
+      --bubble-rd-end: rgba(56, 189, 248, 0.06);
+      --bubble-rd-stroke: rgba(56, 189, 248, 0.50);
+
+      --bubble-eng-start: rgba(6, 182, 212, 0.28);
+      --bubble-eng-end: rgba(6, 182, 212, 0.06);
+      --bubble-eng-stroke: rgba(6, 182, 212, 0.52);
+
+      --bubble-inn-start: rgba(129, 140, 248, 0.28);
+      --bubble-inn-end: rgba(129, 140, 248, 0.06);
+      --bubble-inn-stroke: rgba(129, 140, 248, 0.50);
+
+      --bubble-gloss: rgba(255, 255, 255, 0.22);
+      --medallion-bg: #0B0F19;
+      --medallion-stroke: #06B6D4;
+      --medallion-glow: rgba(6, 182, 212, 0.35);
+    }
+
+    /* =========================================================================
+       RESET & BASE
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      transition: background-color var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    /* True mathematical subscript positioning across all elements */
+    sub {
+      font-size: 0.68em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      top: 0.28em;
+    }
+
+    .math-ex {
+      display: inline-block;
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .math-ex sub {
+      color: var(--accent);
+      margin-left: 0.5px;
+    }
+
+    /* =========================================================================
+       LAYOUT CONTAINER
+       ========================================================================= */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================================================
+       TOP NAVIGATION BAR
+       ========================================================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      line-height: 1;
+      color: var(--text-primary);
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .brand-mark .math-ex {
+      transform: translateY(-1px);
+    }
+
+    .brand-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      padding: 6px 2px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text-primary);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+    }
+
+    .theme-toggle:hover,
+    .theme-toggle:focus-visible {
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
+      background-color: var(--bg-surface);
+      outline: none;
+    }
+
+    .theme-toggle svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* =========================================================================
+       HERO SECTION
+       ========================================================================= */
+    .hero {
+      padding: 72px 0 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 5.8vw, 3.55rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin-bottom: 40px;
+    }
+
+    /* =========================================================================
+       INTERACTIVE SCIENTIFIC FIGURE (CLOSED-LOOP TRACKING CANVAS)
+       ========================================================================= */
+    .figure-frame {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background-color: var(--canvas-bg);
+      overflow: hidden;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .figure-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .figure-title {
+      letter-spacing: 0.02em;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px;
+      background-color: var(--bg);
+    }
+
+    .mode-btn {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 3px 8px;
+      border: none;
+      border-radius: 3px;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .mode-btn.active {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    canvas#trackingCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .figure-readout {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .readout-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .readout-label {
+      font-size: 0.66rem;
+      color: var(--text-secondary);
+    }
+
+    .readout-value {
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .readout-value.highlight {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .figure-caption {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       EDITORIAL SECTIONS
+       ========================================================================= */
+    section.editorial-section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.65rem, 3.6vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .prose p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       FIG. 02 — INTERACTIVE 3-CIRCLE BUBBLED NEXUS DIAGRAM
+       ========================================================================= */
+    .nexus-figure {
+      margin-top: 32px;
+    }
+
+    .nexus-canvas-wrap {
+      width: 100%;
+      padding: 12px 12px 6px;
+      background-color: var(--canvas-bg);
+    }
+
+    .nexus-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 340px;
+      font-family: var(--font-serif);
+      user-select: none;
+    }
+
+    .nexus-group {
+      cursor: pointer;
+      transition: opacity 220ms ease, filter 220ms ease;
+    }
+
+    .nexus-svg[data-focus="rd"] .nexus-group:not([data-node="rd"]):not([data-node="nexus"]),
+    .nexus-svg[data-focus="engineering"] .nexus-group:not([data-node="engineering"]):not([data-node="nexus"]),
+    .nexus-svg[data-focus="innovation"] .nexus-group:not([data-node="innovation"]):not([data-node="nexus"]) {
+      opacity: 0.34;
+    }
+
+    .nexus-svg[data-focus="nexus"] .nexus-group[data-node="nexus"] {
+      filter: drop-shadow(0 0 12px var(--medallion-glow));
+    }
+
+    .nexus-bubble-rd {
+      animation: floatRD 7.5s ease-in-out infinite;
+    }
+
+    .nexus-bubble-eng {
+      animation: floatEng 8.4s ease-in-out infinite;
+    }
+
+    .nexus-bubble-inn {
+      animation: floatInn 8.0s ease-in-out infinite;
+    }
+
+    @keyframes floatRD {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(0px, -4px); }
+    }
+
+    @keyframes floatEng {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(-3.5px, 3.5px); }
+    }
+
+    @keyframes floatInn {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(3.5px, 3.5px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nexus-bubble-rd,
+      .nexus-bubble-eng,
+      .nexus-bubble-inn {
+        animation: none;
+      }
+    }
+
+    .nexus-readout {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .nexus-readout-tag {
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nexus-readout-desc {
+      flex: 1 1 360px;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       STEALTH INITIATIVE CARD (MOZILLA FOUNDATION FELLOWSHIPS)
+       ========================================================================= */
+    .initiative-card {
+      margin-top: 32px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background-color: var(--bg-surface);
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .initiative-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .initiative-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .initiative-pill {
+      font-size: 0.7rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .initiative-card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .initiative-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* =========================================================================
+       SPECIFICATION LIST (WHY εₓ)
+       ========================================================================= */
+    .spec-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .spec-symbol {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--accent);
+      line-height: 1.5;
+    }
+
+    .spec-formula {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .spec-body h3 {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .spec-body p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* =========================================================================
+       RESEARCH PILLARS (FOCUS AREAS)
+       ========================================================================= */
+    .pillar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .pillar-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .pillar-content h3 {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .pillar-content p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* =========================================================================
+       CONTACT BLOCK
+       ========================================================================= */
+    .contact-card {
+      margin-top: 24px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background-color: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .contact-actions {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .email-link {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--accent);
+      border-bottom: 1px solid transparent;
+    }
+
+    .email-link:hover,
+    .email-link:focus-visible {
+      border-bottom-color: var(--accent);
+    }
+
+    .copy-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+    }
+
+    .copy-btn:hover,
+    .copy-btn:focus-visible {
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
+      outline: none;
+    }
+
+    .copy-btn.copied {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .domain-meta {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    .coming-soon-meta {
+      font-size: 0.84rem;
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-glyph {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .footer-right {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    /* =========================================================================
+       SUBTLE FADE-IN ANIMATION
+       ========================================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 500ms ease, transform 500ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* =========================================================================
+       RESPONSIVE ADJUSTMENTS
+       ========================================================================= */
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-links a {
+        font-size: 0.8rem;
+      }
+
+      .hero {
+        padding: 48px 0 40px;
+      }
+
+      .spec-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .figure-readout {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .canvas-wrap {
+        height: 210px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================================
+       TOP NAVIGATION BAR
+       ========================================================================= -->
+  <header>
+    <div class="container nav-inner">
+      <!-- NOTE: Once epsilx-Final.svg is delivered, you can replace this inline
+           brand mark + text with an <img> or inline <svg> lockup. -->
+      <a href="#" class="brand" aria-label="EpsilX Home">
+        <span class="brand-mark" aria-hidden="true"><span class="math-ex">&epsilon;<sub>x</sub></span></span>
+        <span class="brand-name">EpsilX</span>
+      </a>
+
+      <div class="nav-right">
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="#mission">Mission</a></li>
+            <li><a href="#epsilon-x"><span class="math-ex">&epsilon;<sub>x</sub></span></a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button
+          type="button"
+          id="themeToggle"
+          class="theme-toggle"
+          aria-label="Toggle dark mode"
+          title="Toggle light / dark theme"
+        >
+          <!-- Sun / Moon icon swapped via JS -->
+          <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =======================================================================
+         HERO SECTION
+         ======================================================================= -->
+    <section class="hero reveal visible">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>Research &amp; Engineering &middot; epsilx.com</span>
+      </div>
+
+      <h1>Robotics, physical AI, and agentic AI at the small scale.</h1>
+
+      <p class="lead">
+        EpsilX builds compact, resource-efficient autonomous systems capable of perceiving,
+        reasoning, and acting reliably in unstructured physical environments—without relying
+        on heavy, centralized infrastructure.
+      </p>
+
+      <!-- Interactive Scientific Figure: Closed-Loop Spatial Tracking -->
+      <figure class="figure-block">
+        <div class="figure-frame">
+          <div class="figure-header">
+            <span class="figure-title">FIG. 01 &mdash; CLOSED-LOOP TRACKING (&epsilon;<sub>x</sub> &rarr; 0)</span>
+            <div class="mode-switch" role="group" aria-label="Simulation mode">
+              <button type="button" id="btnAuto" class="mode-btn active">Auto</button>
+              <button type="button" id="btnInteractive" class="mode-btn">Interactive</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="canvasWrap" title="Move pointer or tap to set target coordinate x_desired">
+            <canvas id="trackingCanvas"></canvas>
+          </div>
+
+          <div class="figure-readout" aria-live="off">
+            <div class="readout-item">
+              <span class="readout-label">x<sub>desired</sub> (target)</span>
+              <span class="readout-value" id="readoutTarget">(+0.00, +0.00)</span>
+            </div>
+            <div class="readout-item">
+              <span class="readout-label">x<sub>actual</sub> (agent)</span>
+              <span class="readout-value" id="readoutActual">(+0.00, +0.00)</span>
+            </div>
+            <div class="readout-item">
+              <span class="readout-label">&epsilon;<sub>x</sub> = x<sub>desired</sub> &minus; x<sub>actual</sub></span>
+              <span class="readout-value highlight">&Vert;&epsilon;<sub>x</sub>&Vert; = <span id="readoutErrorVal">0.000</span></span>
+            </div>
+          </div>
+        </div>
+
+        <figcaption class="figure-caption">
+          Real-time critically damped feedback controller. Move your pointer or tap anywhere in the coordinate plane to set a target state x<sub>desired</sub> and observe tracking error &epsilon;<sub>x</sub> converge toward zero.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 01 — MISSION
+         ======================================================================= -->
+    <section id="mission" class="editorial-section reveal">
+      <div class="section-header">
+        <span class="section-index">01</span>
+        <h2>Mission</h2>
+      </div>
+      <div class="prose">
+        <p>
+          Most modern robotics and AI systems assume abundant compute, high power budgets, and
+          controlled industrial workspaces. Yet the physical world is compact, unstructured, and
+          constrained. <strong>EpsilX</strong> exists to push embodied perception, precision control,
+          and agentic decision-making directly onto small-scale edge hardware.
+        </p>
+        <p>
+          By treating physical constraints as first-class engineering principles rather than
+          afterthoughts, we design autonomous machines that operate with tight tolerances,
+          minimal latency, and dependable adaptability across real-world tasks.
+        </p>
+      </div>
+
+      <!-- FIG. 02 — Interactive 3-Circle Bubbled Nexus Diagram -->
+      <figure class="figure-block nexus-figure">
+        <div class="figure-frame">
+          <div class="figure-header">
+            <span class="figure-title">FIG. 02 &mdash; EPSILX NEXUS (RESEARCH &middot; ENGINEERING &middot; INNOVATION)</span>
+            <div class="mode-switch" role="group" aria-label="Nexus focus">
+              <button type="button" class="mode-btn nexus-pill active" data-target="nexus">Nexus</button>
+              <button type="button" class="mode-btn nexus-pill" data-target="rd">R&amp;D</button>
+              <button type="button" class="mode-btn nexus-pill" data-target="engineering">Engineering</button>
+              <button type="button" class="mode-btn nexus-pill" data-target="innovation">Innovation</button>
+            </div>
+          </div>
+
+          <div class="nexus-canvas-wrap">
+            <svg
+              id="nexusSvg"
+              class="nexus-svg"
+              viewBox="0 0 680 340"
+              role="img"
+              aria-label="EpsilX sits at the intersection of Research (R&D), Engineering, and Innovation"
+              data-focus="nexus"
+            >
+              <defs>
+                <radialGradient id="gradRD" cx="42%" cy="35%" r="65%">
+                  <stop offset="0%" style="stop-color: var(--bubble-rd-start);" />
+                  <stop offset="100%" style="stop-color: var(--bubble-rd-end);" />
+                </radialGradient>
+                <radialGradient id="gradEng" cx="40%" cy="38%" r="65%">
+                  <stop offset="0%" style="stop-color: var(--bubble-eng-start);" />
+                  <stop offset="100%" style="stop-color: var(--bubble-eng-end);" />
+                </radialGradient>
+                <radialGradient id="gradInn" cx="55%" cy="38%" r="65%">
+                  <stop offset="0%" style="stop-color: var(--bubble-inn-start);" />
+                  <stop offset="100%" style="stop-color: var(--bubble-inn-end);" />
+                </radialGradient>
+              </defs>
+
+              <!-- Top Circle: Research (R&D) -->
+              <g class="nexus-group nexus-bubble-rd" data-node="rd" tabindex="0" role="button" aria-label="Research (R&D)">
+                <circle cx="340" cy="116" r="102" fill="url(#gradRD)" stroke="var(--bubble-rd-stroke)" stroke-width="1.25" />
+                <path d="M 276 74 A 86 86 0 0 1 384 52" fill="none" stroke="var(--bubble-gloss)" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+                <text x="340" y="74" text-anchor="middle" fill="var(--text-primary)" font-size="16" font-weight="600">Research (R&amp;D)</text>
+                <text x="340" y="94" text-anchor="middle" fill="var(--text-secondary)" font-size="12.5" font-style="italic">Foundations &amp; Physical AI</text>
+              </g>
+
+              <!-- Bottom-Left Circle: Engineering -->
+              <g class="nexus-group nexus-bubble-eng" data-node="engineering" tabindex="0" role="button" aria-label="Engineering">
+                <circle cx="268" cy="224" r="102" fill="url(#gradEng)" stroke="var(--bubble-eng-stroke)" stroke-width="1.25" />
+                <path d="M 192 204 A 86 86 0 0 1 244 146" fill="none" stroke="var(--bubble-gloss)" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+                <text x="234" y="246" text-anchor="middle" fill="var(--text-primary)" font-size="16" font-weight="600">Engineering</text>
+                <text x="234" y="266" text-anchor="middle" fill="var(--text-secondary)" font-size="12.5" font-style="italic">Edge Control &amp; Systems</text>
+              </g>
+
+              <!-- Bottom-Right Circle: Innovation -->
+              <g class="nexus-group nexus-bubble-inn" data-node="innovation" tabindex="0" role="button" aria-label="Innovation">
+                <circle cx="412" cy="224" r="102" fill="url(#gradInn)" stroke="var(--bubble-inn-stroke)" stroke-width="1.25" />
+                <path d="M 436 146 A 86 86 0 0 1 488 204" fill="none" stroke="var(--bubble-gloss)" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+                <text x="446" y="246" text-anchor="middle" fill="var(--text-primary)" font-size="16" font-weight="600">Innovation</text>
+                <text x="446" y="266" text-anchor="middle" fill="var(--text-secondary)" font-size="12.5" font-style="italic">Small-Scale Deployment</text>
+              </g>
+
+              <!-- Central Intersection Medallion: ε_x / EpsilX -->
+              <g class="nexus-group" data-node="nexus" tabindex="0" role="button" aria-label="EpsilX Central Nexus">
+                <circle cx="340" cy="184" r="46" fill="var(--medallion-bg)" stroke="var(--medallion-stroke)" stroke-width="1.6" />
+                <circle cx="340" cy="184" r="40" fill="none" stroke="var(--border)" stroke-width="0.75" stroke-dasharray="2 2" />
+                <text x="340" y="180" text-anchor="middle" fill="var(--text-primary)" font-size="25" font-style="italic">
+                  &epsilon;<tspan dy="5" font-size="14" fill="var(--accent)">x</tspan>
+                </text>
+                <text x="340" y="206" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5" font-weight="600" letter-spacing="0.04em">EpsilX</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="nexus-readout" aria-live="polite">
+            <span class="nexus-readout-tag" id="nexusReadoutTag">EpsilX Nexus</span>
+            <span class="nexus-readout-desc" id="nexusReadoutDesc">
+              EpsilX operates at the convergence of fundamental Research (R&amp;D), disciplined Edge Engineering, and real-world Innovation—turning small-scale physical AI into dependable autonomous systems.
+            </span>
+          </div>
+        </div>
+
+        <figcaption class="figure-caption">
+          Select or hover over any domain bubble or the central &epsilon;<sub>x</sub> medallion to inspect how Research (R&amp;D), Engineering, and Innovation converge at EpsilX.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 02 — WHY εₓ (EPSILON X)
+         ======================================================================= -->
+    <section id="epsilon-x" class="editorial-section reveal">
+      <div class="section-header">
+        <span class="section-index">02</span>
+        <h2>Why &epsilon;<sub>x</sub> (Epsilon<sub>x</sub>)</h2>
+      </div>
+
+      <div class="spec-list">
+        <div class="spec-row">
+          <div class="spec-symbol">
+            <span class="math-ex">&epsilon;<sub>x</sub></span>
+            <span class="spec-formula">lim<sub>x&rarr;0</sub> &epsilon;<sub>x</sub> = 0</span>
+          </div>
+          <div class="spec-body">
+            <h3>Tight Tolerances</h3>
+            <p>
+              Engineering discipline at the small scale—minimizing latency, energy footprint,
+              and operational error bounds on compact edge hardware.
+            </p>
+          </div>
+        </div>
+
+        <div class="spec-row">
+          <div class="spec-symbol">
+            <span class="math-ex">&epsilon;<sub>x</sub></span>
+            <span class="spec-formula">&epsilon;<sub>x</sub> = x<sub>desired</sub> &minus; x<sub>actual</sub></span>
+          </div>
+          <div class="spec-body">
+            <h3>Closed-Loop Spatial Control</h3>
+            <p>
+              Turning autonomous intent into accurate physical actuation along every axis of
+              motion through continuous, bounded feedback.
+            </p>
+          </div>
+        </div>
+
+        <div class="spec-row">
+          <div class="spec-symbol">
+            <span class="math-ex">&epsilon;<sub>x</sub></span> &amp; Strain
+            <span class="spec-formula">&epsilon;<sub>x</sub> = &Delta;L<sub>x</sub> / L<sub>x</sub></span>
+          </div>
+          <div class="spec-body">
+            <h3>Embodied Adaptation &amp; Sensing</h3>
+            <p>
+              State-conditioned physical AI exploration, sim-to-real dynamics residuals, and
+              tactile interaction with deformable, real-world environments.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 03 — FOCUS AREAS
+         ======================================================================= -->
+    <section id="research" class="editorial-section reveal">
+      <div class="section-header">
+        <span class="section-index">03</span>
+        <h2>Focus Areas</h2>
+      </div>
+
+      <div class="pillar-list">
+        <article class="pillar-item">
+          <span class="pillar-num">01 /</span>
+          <div class="pillar-content">
+            <h3>Compact Embodied Perception</h3>
+            <p>
+              Multimodal sensing and real-time world understanding engineered to run reliably
+              under strict compute, memory, and power budgets.
+            </p>
+          </div>
+        </article>
+
+        <article class="pillar-item">
+          <span class="pillar-num">02 /</span>
+          <div class="pillar-content">
+            <h3>Precision Control &amp; Sim-to-Real</h3>
+            <p>
+              Bridging simulation-trained policies and real physical hardware dynamics with
+              bounded tracking error and predictable safety margins.
+            </p>
+          </div>
+        </article>
+
+        <article class="pillar-item">
+          <span class="pillar-num">03 /</span>
+          <div class="pillar-content">
+            <h3>Physical Agentic Systems</h3>
+            <p>
+              Autonomous reasoning and tool-use action loops grounded directly in physical
+              state, contact dynamics, and real-time hardware constraints.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Stealth Mozilla Foundation Fellowships Initiative Card -->
+      <aside class="initiative-card" aria-label="Selected Initiative">
+        <div class="initiative-meta">
+          <span class="initiative-eyebrow">Selected Initiative &middot; Mozilla Foundation Fellowships</span>
+          <span class="initiative-pill">Under Review &middot; Stealth</span>
+        </div>
+        <h3>Open &amp; Sovereign Voice-to-Action (&epsilon;<sub>x</sub>)</h3>
+        <p>
+          An active small-scale agentic and physical AI initiative submitted to the Mozilla
+          Foundation Fellowships, exploring open, sovereign voice-to-action intelligence built
+          for underserved linguistic communities and resource-constrained edge environments.
+          Technical architectures, target scope, and deployment details remain undisclosed
+          while under review.
+        </p>
+      </aside>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 04 — CONTACT & UPDATES
+         ======================================================================= -->
+    <section id="contact" class="editorial-section reveal">
+      <div class="section-header">
+        <span class="section-index">04</span>
+        <h2>Contact &amp; Updates</h2>
+      </div>
+
+      <div class="prose">
+        <p>
+          We welcome conversations with researchers, robotics engineers, hardware partners,
+          and collaborators interested in small-scale physical and agentic intelligence.
+        </p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-row">
+          <span class="contact-label">Direct Email</span>
+          <div class="contact-actions">
+            <!-- NOTE: Temporary contact email; update href, text, and JS EMAIL_ADDRESS later -->
+            <a href="mailto:gtfrans2re@fedoraproject.org" class="email-link">
+              gtfrans2re@fedoraproject.org
+            </a>
+            <button type="button" id="copyEmailBtn" class="copy-btn">Copy</button>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <span class="contact-label">Inquiry Form</span>
+          <!-- NOTE: Once your Google Form is ready, replace the span below with:
+               <a href="https://forms.gle/YOUR-FORM-ID" target="_blank" rel="noopener noreferrer" class="email-link">Submit an inquiry &rarr;</a> -->
+          <span class="coming-soon-meta">Google Form &mdash; coming soon</span>
+        </div>
+
+        <div class="contact-row">
+          <span class="contact-label">Domain</span>
+          <span class="domain-meta">epsilx.com</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       MINIMAL FOOTER
+       ========================================================================= -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-glyph">&epsilon;<sub>x</sub></span>
+        <span>&middot; EpsilX &mdash; Robotics, Physical AI, and Agentic AI at the Small Scale.</span>
+      </div>
+      <div class="footer-right">
+        &copy; 2026 EpsilX &middot; epsilx.com
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       INTERACTIVE SCRIPTS (THEME TOGGLE, COPY EMAIL, CLOSED-LOOP CANVAS)
+       ========================================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------------------------------------------------
+         1. LIGHT / DARK THEME TOGGLE
+         ----------------------------------------------------------------------- */
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+
+      const MOON_PATH = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      const SUN_PATH =
+        '<circle cx="12" cy="12" r="5"></circle>' +
+        '<line x1="12" y1="1" x2="12" y2="3"></line>' +
+        '<line x1="12" y1="21" x2="12" y2="23"></line>' +
+        '<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>' +
+        '<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>' +
+        '<line x1="1" y1="12" x2="3" y2="12"></line>' +
+        '<line x1="21" y1="12" x2="23" y2="12"></line>' +
+        '<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>' +
+        '<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        themeIcon.innerHTML = theme === "dark" ? SUN_PATH : MOON_PATH;
+        try {
+          localStorage.setItem("epsilx-theme", theme);
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      // Initialize from saved preference (defaulting to archival light mode)
+      try {
+        const saved = localStorage.getItem("epsilx-theme");
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        }
+      } catch (e) {
+        applyTheme("light");
+      }
+
+      themeToggle.addEventListener("click", function () {
+        const current = root.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      /* -----------------------------------------------------------------------
+         2. CLICK-TO-COPY EMAIL (iframe-safe execCommand fallback)
+         ----------------------------------------------------------------------- */
+      const copyBtn = document.getElementById("copyEmailBtn");
+      const EMAIL_ADDRESS = "gtfrans2re@fedoraproject.org";
+
+      copyBtn.addEventListener("click", function () {
+        const textarea = document.createElement("textarea");
+        textarea.value = EMAIL_ADDRESS;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "absolute";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand("copy");
+          copyBtn.textContent = "Copied";
+          copyBtn.classList.add("copied");
+          setTimeout(function () {
+            copyBtn.textContent = "Copy";
+            copyBtn.classList.remove("copied");
+          }, 1800);
+        } catch (err) {
+          copyBtn.textContent = "Error";
+        }
+        document.body.removeChild(textarea);
+      });
+
+      /* -----------------------------------------------------------------------
+         3B. INTERACTIVE 3-CIRCLE NEXUS DIAGRAM (FIG. 02)
+         ----------------------------------------------------------------------- */
+      const nexusSvg = document.getElementById("nexusSvg");
+      const nexusPills = document.querySelectorAll(".nexus-pill");
+      const nexusGroups = document.querySelectorAll(".nexus-group");
+      const nexusReadoutTag = document.getElementById("nexusReadoutTag");
+      const nexusReadoutDesc = document.getElementById("nexusReadoutDesc");
+
+      const NEXUS_CONTENT = {
+        nexus: {
+          tag: "EpsilX Nexus",
+          desc: "EpsilX operates at the convergence of fundamental Research (R&D), disciplined Edge Engineering, and real-world Innovation—turning small-scale physical AI into dependable autonomous systems."
+        },
+        rd: {
+          tag: "Research (R&D)",
+          desc: "Advancing foundations in compact embodied perception, bounded sim-to-real transfer, and agentic reasoning tailored for resource-constrained physical environments."
+        },
+        engineering: {
+          tag: "Engineering",
+          desc: "Translating theory into deterministic, low-latency closed-loop control, resilient embedded software, and tightly integrated small-scale robotic hardware."
+        },
+        innovation: {
+          tag: "Innovation",
+          desc: "Delivering practical, sovereign small-scale autonomous intelligence where conventional cloud-heavy robotics cannot reliably operate."
+        }
+      };
+
+      function setNexusFocus(key) {
+        if (!NEXUS_CONTENT[key]) return;
+        nexusSvg.setAttribute("data-focus", key);
+        nexusPills.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-target") === key);
+        });
+        nexusReadoutTag.textContent = NEXUS_CONTENT[key].tag;
+        nexusReadoutDesc.textContent = NEXUS_CONTENT[key].desc;
+      }
+
+      nexusPills.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setNexusFocus(btn.getAttribute("data-target"));
+        });
+      });
+
+      nexusGroups.forEach(function (group) {
+        const node = group.getAttribute("data-node");
+        group.addEventListener("mouseenter", function () {
+          setNexusFocus(node);
+        });
+        group.addEventListener("click", function () {
+          setNexusFocus(node);
+        });
+        group.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setNexusFocus(node);
+          }
+        });
+      });
+
+      /* -----------------------------------------------------------------------
+         4. CLOSED-LOOP TRACKING VISUALIZATION (HTML5 CANVAS)
+         ----------------------------------------------------------------------- */
+      const canvas = document.getElementById("trackingCanvas");
+      const wrap = document.getElementById("canvasWrap");
+      const ctx = canvas.getContext("2d");
+
+      const btnAuto = document.getElementById("btnAuto");
+      const btnInteractive = document.getElementById("btnInteractive");
+      const readoutTarget = document.getElementById("readoutTarget");
+      const readoutActual = document.getElementById("readoutActual");
+      const readoutErrorVal = document.getElementById("readoutErrorVal");
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function toCanvasX(nx) {
+        return width * 0.5 + nx * (width * 0.42);
+      }
+
+      function toCanvasY(ny) {
+        return height * 0.5 - ny * (height * 0.38);
+      }
+
+      function fromClientCoords(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const px = clientX - rect.left;
+        const py = clientY - rect.top;
+        const nx = Math.max(-1, Math.min(1, (px - width * 0.5) / (width * 0.42)));
+        const ny = Math.max(-1, Math.min(1, (height * 0.5 - py) / (height * 0.38)));
+        return { x: nx, y: ny };
+      }
+
+      function handlePointer(clientX, clientY) {
+        setMode("interactive");
+        const pos = fromClientCoords(clientX, clientY);
+        target.x = pos.x;
+        target.y = pos.y;
+      }
+
+      canvas.addEventListener("pointermove", function (e) {
+        if (mode === "interactive" || e.buttons > 0) {
+          handlePointer(e.clientX, e.clientY);
+        }
+      });
+
+      canvas.addEventListener("pointerdown", function (e) {
+        handlePointer(e.clientX, e.clientY);
+      });
+
+      function formatSigned(val) {
+        const fixed = Math.abs(val) < 0.005 ? "0.00" : Math.abs(val).toFixed(2);
+        return (val < -0.005 ? "-" : "+") + fixed;
+      }
+
+      function getThemeColors() {
+        const styles = getComputedStyle(root);
+        return {
+          bg: styles.getPropertyValue("--canvas-bg").trim(),
+          grid: styles.getPropertyValue("--canvas-grid").trim(),
+          axis: styles.getPropertyValue("--canvas-axis").trim(),
+          trail: styles.getPropertyValue("--canvas-trail").trim(),
+          target: styles.getPropertyValue("--canvas-target").trim(),
+          agent: styles.getPropertyValue("--canvas-agent").trim(),
+          error: styles.getPropertyValue("--canvas-error").trim(),
+          text: styles.getPropertyValue("--text-secondary").trim()
+        };
+      }
+
+      function step(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        // Gentle autonomous waypoint trajectory in Auto mode
+        if (mode === "auto") {
+          autoTime += dt * 0.42;
+          target.x = 0.68 * Math.sin(autoTime) * Math.cos(autoTime * 0.45);
+          target.y = 0.58 * Math.sin(autoTime * 0.72 + 0.6);
+        }
+
+        // Critically damped PD feedback controller: a = kp * e - kd * v
+        const ex = target.x - agent.x;
+        const ey = target.y - agent.y;
+        const kp = 26.0;
+        const kd = 2.0 * Math.sqrt(kp); // critical damping
+
+        const ax = kp * ex - kd * agent.vx;
+        const ay = kp * ey - kd * agent.vy;
+
+        agent.vx += ax * dt;
+        agent.vy += ay * dt;
+        agent.x += agent.vx * dt;
+        agent.y += agent.vy * dt;
+
+        trail.push({ x: agent.x, y: agent.y });
+        if (trail.length > MAX_TRAIL) {
+          trail.shift();
+        }
+
+        draw(ex, ey);
+        requestAnimationFrame(step);
+      }
+
+      function draw(ex, ey) {
+        const c = getThemeColors();
+        ctx.clearRect(0, 0, width, height);
+
+        // Background
+        ctx.fillStyle = c.bg;
+        ctx.fillRect(0, 0, width, height);
+
+        // Subtle coordinate grid
+        ctx.strokeStyle = c.grid;
+        ctx.lineWidth = 1;
+        const stepX = width / 12;
+        const stepY = height / 6;
+
+        ctx.beginPath();
+        for (let x = stepX; x < width; x += stepX) {
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, height);
+        }
+        for (let y = stepY; y < height; y += stepY) {
+          ctx.moveTo(0, y);
+          ctx.lineTo(width, y);
+        }
+        ctx.stroke();
+
+        // Center axes
+        ctx.strokeStyle = c.axis;
+        ctx.beginPath();
+        ctx.moveTo(0, height * 0.5);
+        ctx.lineTo(width, height * 0.5);
+        ctx.moveTo(width * 0.5, 0);
+        ctx.lineTo(width * 0.5, height);
+        ctx.stroke();
+
+        const tx = toCanvasX(target.x);
+        const ty = toCanvasY(target.y);
+        const ax = toCanvasX(agent.x);
+        const ay = toCanvasY(agent.y);
+
+        // Agent motion trail
+        if (trail.length > 1) {
+          ctx.beginPath();
+          for (let i = 0; i < trail.length; i++) {
+            const px = toCanvasX(trail[i].x);
+            const py = toCanvasY(trail[i].y);
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = c.trail;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+
+        // Error vector dashed line (ε_x)
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = c.error;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+        ctx.restore();
+
+        // Target reticle (x_desired)
+        ctx.strokeStyle = c.target;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.arc(tx, ty, 7, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(tx - 11, ty);
+        ctx.lineTo(tx - 4, ty);
+        ctx.moveTo(tx + 4, ty);
+        ctx.lineTo(tx + 11, ty);
+        ctx.moveTo(tx, ty - 11);
+        ctx.lineTo(tx, ty - 4);
+        ctx.moveTo(tx, ty + 4);
+        ctx.lineTo(tx, ty + 11);
+        ctx.stroke();
+
+        // Agent node (x_actual)
+        ctx.fillStyle = c.agent;
+        ctx.beginPath();
+        ctx.arc(ax, ay, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Update live tabular readouts
+        const errNorm = Math.hypot(ex, ey);
+        readoutTarget.textContent = "(" + formatSigned(target.x) + ", " + formatSigned(target.y) + ")";
+        readoutActual.textContent = "(" + formatSigned(agent.x) + ", " + formatSigned(agent.y) + ")";
+        readoutErrorVal.textContent = errNorm.toFixed(3);
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      window.onload = function () {
+        resizeCanvas();
+        requestAnimationFrame(step);
+      };
+    })();
+  </script>
+</body>
+</html>
