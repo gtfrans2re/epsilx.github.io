@@ -13,18 +13,14 @@
   <link rel="canonical" href="https://epsilx.com/" />
 
   <!-- =========================================================================
-       FAVICON
-       NOTE: Once your design agency delivers epsilx-Icon.svg, you can replace
-       this inline data-URI favicon with:
-       <link rel="icon" type="image/svg+xml" href="/assets/epsilx-Icon.svg" />
+       FAVICON (Italic epsilon with lowered cyan subscript x)
        ========================================================================= -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141413'/%3E%3Ctext x='25' y='41' font-family='Georgia, serif' font-style='italic' font-size='36' fill='%23FAF9F6' text-anchor='middle'%3E%CE%B5%3C/text%3E%3Ctext x='45' y='51' font-family='Georgia, serif' font-style='italic' font-size='19' fill='%2306B6D4' text-anchor='middle'%3Ex%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141413'/%3E%3Ctext x='25' y='40' font-family='Georgia, serif' font-style='italic' font-size='36' fill='%23FAF9F6' text-anchor='middle'%3E%CE%B5%3C/text%3E%3Ctext x='46' y='52' font-family='Georgia, serif' font-style='italic' font-size='19' fill='%2306B6D4' text-anchor='middle'%3Ex%3C/text%3E%3C/svg%3E" />
 
   <!-- =========================================================================
        OPENGRAPH & SOCIAL METADATA
        NOTE: Once your design agency delivers epsilx-Social Media_OG-Card.png
-       (1200x630), place it at /assets/epsilx-OG-Card.png and uncomment the
-       og:image and twitter:image tags below.
+       (1200x630), place it at /assets/epsilx-OG-Card.png and uncomment below.
        ========================================================================= -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://epsilx.com/" />
@@ -39,7 +35,7 @@
   <!-- <meta name="twitter:image" content="https://epsilx.com/assets/epsilx-OG-Card.png" /> -->
 
   <!-- =========================================================================
-       TYPOGRAPHY (Unified STIX Two Text mathematical serif with system fallbacks)
+       UNIVERSAL TYPOGRAPHY (STIX Two Text mathematical serif)
        ========================================================================= -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -47,7 +43,7 @@
 
   <style>
     /* =========================================================================
-       DESIGN TOKENS — LIGHT (ARCHIVAL PAPER) & DARK (OBSIDIAN)
+       DESIGN TOKENS — ARCHIVAL PAPER (LIGHT) & OBSIDIAN (DARK)
        ========================================================================= */
     :root {
       --bg: #FAF9F6;
@@ -65,28 +61,25 @@
       --canvas-agent: #141413;
       --canvas-error: rgba(18, 78, 216, 0.55);
 
-      /* Nexus 3-circle bubble tokens (Light) */
+      /* FIG. 02 Nexus 3-circle bubble tokens (Light) */
       --bubble-rd-start: rgba(18, 78, 216, 0.24);
       --bubble-rd-end: rgba(18, 78, 216, 0.05);
-      --bubble-rd-stroke: rgba(18, 78, 216, 0.42);
+      --bubble-rd-stroke: rgba(18, 78, 216, 0.44);
 
       --bubble-eng-start: rgba(13, 148, 136, 0.24);
       --bubble-eng-end: rgba(13, 148, 136, 0.05);
-      --bubble-eng-stroke: rgba(13, 148, 136, 0.42);
+      --bubble-eng-stroke: rgba(13, 148, 136, 0.44);
 
-      --bubble-inn-start: rgba(99, 102, 241, 0.24);
-      --bubble-inn-end: rgba(99, 102, 241, 0.05);
-      --bubble-inn-stroke: rgba(99, 102, 241, 0.42);
+      --bubble-inn-start: rgba(100, 116, 139, 0.24);
+      --bubble-inn-end: rgba(124, 58, 237, 0.07);
+      --bubble-inn-stroke: rgba(109, 40, 217, 0.38);
 
       --bubble-gloss: rgba(255, 255, 255, 0.65);
       --medallion-bg: #FAF9F6;
       --medallion-stroke: #124ED8;
-      --medallion-glow: rgba(18, 78, 216, 0.22);
+      --medallion-glow: rgba(18, 78, 216, 0.24);
 
-      --font-serif: "STIX Two Text", Georgia, "Times New Roman", serif;
-      --font-sans: "STIX Two Text", Georgia, "Times New Roman", serif;
-      --font-mono: "STIX Two Text", Georgia, "Times New Roman", serif;
-
+      --font-main: "STIX Two Text", Georgia, "Times New Roman", serif;
       --max-width: 740px;
       --radius: 6px;
       --transition: 180ms ease;
@@ -108,27 +101,27 @@
       --canvas-agent: #F1F5F9;
       --canvas-error: rgba(6, 182, 212, 0.60);
 
-      /* Nexus 3-circle bubble tokens (Dark) */
-      --bubble-rd-start: rgba(56, 189, 248, 0.28);
-      --bubble-rd-end: rgba(56, 189, 248, 0.06);
+      /* FIG. 02 Nexus 3-circle bubble tokens (Dark) */
+      --bubble-rd-start: rgba(56, 189, 248, 0.26);
+      --bubble-rd-end: rgba(56, 189, 248, 0.05);
       --bubble-rd-stroke: rgba(56, 189, 248, 0.50);
 
       --bubble-eng-start: rgba(6, 182, 212, 0.28);
       --bubble-eng-end: rgba(6, 182, 212, 0.06);
-      --bubble-eng-stroke: rgba(6, 182, 212, 0.52);
+      --bubble-eng-stroke: rgba(6, 182, 212, 0.54);
 
-      --bubble-inn-start: rgba(129, 140, 248, 0.28);
-      --bubble-inn-end: rgba(129, 140, 248, 0.06);
-      --bubble-inn-stroke: rgba(129, 140, 248, 0.50);
+      --bubble-inn-start: rgba(139, 92, 246, 0.28);
+      --bubble-inn-end: rgba(148, 163, 184, 0.06);
+      --bubble-inn-stroke: rgba(167, 139, 250, 0.48);
 
       --bubble-gloss: rgba(255, 255, 255, 0.22);
       --medallion-bg: #0B0F19;
       --medallion-stroke: #06B6D4;
-      --medallion-glow: rgba(6, 182, 212, 0.35);
+      --medallion-glow: rgba(6, 182, 212, 0.36);
     }
 
     /* =========================================================================
-       RESET & BASE
+       RESET & BASE (ALL CONTENT 100% VISIBLE BY DEFAULT)
        ========================================================================= */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -146,10 +139,14 @@
     body {
       background-color: var(--bg);
       color: var(--text-primary);
-      font-family: var(--font-sans);
+      font-family: var(--font-main);
       line-height: 1.7;
       transition: background-color var(--transition), color var(--transition);
       overflow-x: hidden;
+    }
+
+    button, input, textarea, select {
+      font-family: var(--font-main);
     }
 
     a {
@@ -158,13 +155,12 @@
       transition: color var(--transition), border-color var(--transition);
     }
 
-    /* True mathematical subscript positioning across all elements */
+    /* Global true mathematical subscript rule */
     sub {
-      font-size: 0.68em;
+      font-size: 0.65em;
+      vertical-align: -0.25em;
       line-height: 0;
-      position: relative;
-      vertical-align: baseline;
-      top: 0.28em;
+      font-style: italic;
     }
 
     .math-ex {
@@ -195,7 +191,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+      background-color: color-mix(in srgb, var(--bg) 92%, transparent);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
@@ -222,14 +218,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 5px;
       border: 1px solid var(--border);
       background-color: var(--bg-surface);
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       line-height: 1;
       color: var(--text-primary);
       transition: border-color var(--transition), background-color var(--transition);
@@ -240,9 +234,9 @@
     }
 
     .brand-name {
-      font-size: 0.95rem;
+      font-size: 1.02rem;
       font-weight: 600;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.015em;
     }
 
     .nav-right {
@@ -259,7 +253,7 @@
     }
 
     .nav-links a {
-      font-size: 0.85rem;
+      font-size: 0.92rem;
       color: var(--text-secondary);
       padding: 6px 2px;
     }
@@ -305,16 +299,15 @@
        HERO SECTION
        ========================================================================= */
     .hero {
-      padding: 72px 0 56px;
+      padding: 68px 0 56px;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.04em;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--text-secondary);
       margin-bottom: 20px;
@@ -328,25 +321,24 @@
     }
 
     h1 {
-      font-family: var(--font-serif);
       font-weight: 400;
-      font-size: clamp(2.4rem, 5.8vw, 3.55rem);
-      line-height: 1.08;
+      font-size: clamp(2.35rem, 5.6vw, 3.45rem);
+      line-height: 1.1;
       letter-spacing: -0.02em;
       color: var(--text-primary);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .lead {
-      font-size: 1.05rem;
-      line-height: 1.75;
+      font-size: 1.12rem;
+      line-height: 1.72;
       color: var(--text-secondary);
       max-width: 640px;
-      margin-bottom: 40px;
+      margin-bottom: 38px;
     }
 
     /* =========================================================================
-       INTERACTIVE SCIENTIFIC FIGURE (CLOSED-LOOP TRACKING CANVAS)
+       SCIENTIFIC FIGURE FRAMES (FIG. 01 & FIG. 02)
        ========================================================================= */
     .figure-frame {
       border: 1px solid var(--border);
@@ -364,18 +356,18 @@
       gap: 10px;
       padding: 10px 14px;
       border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       color: var(--text-secondary);
     }
 
     .figure-title {
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
     }
 
     .mode-switch {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 4px;
       border: 1px solid var(--border);
       border-radius: 4px;
@@ -384,9 +376,8 @@
     }
 
     .mode-btn {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      padding: 3px 8px;
+      font-size: 0.76rem;
+      padding: 3px 9px;
       border: none;
       border-radius: 3px;
       background: transparent;
@@ -395,10 +386,14 @@
       transition: background-color var(--transition), color var(--transition);
     }
 
+    .mode-btn:hover {
+      color: var(--text-primary);
+    }
+
     .mode-btn.active {
       background-color: var(--accent-soft);
       color: var(--accent);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .canvas-wrap {
@@ -422,8 +417,7 @@
       padding: 10px 14px;
       border-top: 1px solid var(--border);
       background-color: var(--bg);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.84rem;
       color: var(--text-secondary);
     }
 
@@ -434,7 +428,7 @@
     }
 
     .readout-label {
-      font-size: 0.66rem;
+      font-size: 0.74rem;
       color: var(--text-secondary);
     }
 
@@ -445,13 +439,12 @@
 
     .readout-value.highlight {
       color: var(--accent);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .figure-caption {
       margin-top: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
+      font-size: 0.84rem;
       line-height: 1.55;
       color: var(--text-secondary);
     }
@@ -460,7 +453,7 @@
        EDITORIAL SECTIONS
        ========================================================================= */
     section.editorial-section {
-      padding: 56px 0;
+      padding: 54px 0;
       border-top: 1px solid var(--border);
     }
 
@@ -468,18 +461,17 @@
       display: flex;
       align-items: baseline;
       gap: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .section-index {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.85rem;
       color: var(--accent);
       letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
     }
 
     h2 {
-      font-family: var(--font-serif);
       font-weight: 400;
       font-size: clamp(1.65rem, 3.6vw, 2.15rem);
       line-height: 1.2;
@@ -489,8 +481,8 @@
 
     .prose p {
       color: var(--text-secondary);
-      font-size: 0.98rem;
-      margin-bottom: 18px;
+      font-size: 1.04rem;
+      margin-bottom: 16px;
     }
 
     .prose p:last-child {
@@ -499,7 +491,7 @@
 
     .prose strong {
       color: var(--text-primary);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     /* =========================================================================
@@ -519,8 +511,8 @@
       display: block;
       width: 100%;
       height: auto;
-      max-height: 340px;
-      font-family: var(--font-serif);
+      max-height: 345px;
+      font-family: var(--font-main);
       user-select: none;
     }
 
@@ -532,7 +524,7 @@
     .nexus-svg[data-focus="rd"] .nexus-group:not([data-node="rd"]):not([data-node="nexus"]),
     .nexus-svg[data-focus="engineering"] .nexus-group:not([data-node="engineering"]):not([data-node="nexus"]),
     .nexus-svg[data-focus="innovation"] .nexus-group:not([data-node="innovation"]):not([data-node="nexus"]) {
-      opacity: 0.34;
+      opacity: 0.32;
     }
 
     .nexus-svg[data-focus="nexus"] .nexus-group[data-node="nexus"] {
@@ -572,6 +564,9 @@
       .nexus-bubble-inn {
         animation: none;
       }
+      html {
+        scroll-behavior: auto;
+      }
     }
 
     .nexus-readout {
@@ -579,16 +574,16 @@
       align-items: baseline;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px 18px;
+      gap: 8px 18px;
       padding: 12px 14px;
       border-top: 1px solid var(--border);
       background-color: var(--bg);
-      font-size: 0.84rem;
-      line-height: 1.5;
+      font-size: 0.9rem;
+      line-height: 1.55;
     }
 
     .nexus-readout-tag {
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--accent);
@@ -602,11 +597,86 @@
     }
 
     /* =========================================================================
-       STEALTH INITIATIVE CARD (MOZILLA FOUNDATION FELLOWSHIPS)
+       SECTION 02 — SPECIFICATION LIST (WHY ε_x)
        ========================================================================= */
+    .spec-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 195px 1fr;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .spec-symbol {
+      font-size: 1.02rem;
+      color: var(--accent);
+      line-height: 1.45;
+    }
+
+    .spec-formula {
+      display: block;
+      font-size: 0.84rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .spec-body h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .spec-body p {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* =========================================================================
+       SECTION 03 — FOCUS AREAS & STEALTH MOZILLA INITIATIVE CARD
+       ========================================================================= */
+    .pillar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .pillar-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .pillar-num {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pillar-content h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .pillar-content p {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
     .initiative-card {
-      margin-top: 32px;
-      padding: 20px;
+      margin-top: 34px;
+      padding: 20px 22px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background-color: var(--bg-surface);
@@ -623,116 +693,37 @@
     }
 
     .initiative-eyebrow {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--text-secondary);
     }
 
     .initiative-pill {
-      font-size: 0.7rem;
-      padding: 2px 9px;
+      font-size: 0.74rem;
+      padding: 2px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background-color: var(--bg);
       color: var(--accent);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .initiative-card h3 {
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       font-weight: 600;
       color: var(--text-primary);
       margin-bottom: 8px;
     }
 
     .initiative-card p {
-      font-size: 0.92rem;
+      font-size: 0.97rem;
       color: var(--text-secondary);
-      line-height: 1.65;
+      line-height: 1.68;
     }
 
     /* =========================================================================
-       SPECIFICATION LIST (WHY εₓ)
-       ========================================================================= */
-    .spec-list {
-      border-top: 1px solid var(--border);
-    }
-
-    .spec-row {
-      display: grid;
-      grid-template-columns: 185px 1fr;
-      gap: 20px;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--border);
-      align-items: start;
-    }
-
-    .spec-symbol {
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      color: var(--accent);
-      line-height: 1.5;
-    }
-
-    .spec-formula {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      margin-top: 4px;
-    }
-
-    .spec-body h3 {
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .spec-body p {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    /* =========================================================================
-       RESEARCH PILLARS (FOCUS AREAS)
-       ========================================================================= */
-    .pillar-list {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .pillar-item {
-      display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 12px;
-      align-items: baseline;
-    }
-
-    .pillar-num {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-    }
-
-    .pillar-content h3 {
-      font-size: 0.98rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      margin-bottom: 4px;
-    }
-
-    .pillar-content p {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    /* =========================================================================
-       CONTACT BLOCK
+       SECTION 04 — CONTACT CARD
        ========================================================================= */
     .contact-card {
       margin-top: 24px;
@@ -754,10 +745,9 @@
     }
 
     .contact-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--text-secondary);
     }
 
@@ -769,8 +759,7 @@
     }
 
     .email-link {
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
+      font-size: 0.96rem;
       color: var(--accent);
       border-bottom: 1px solid transparent;
     }
@@ -781,9 +770,8 @@
     }
 
     .copy-btn {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 5px 10px;
+      font-size: 0.78rem;
+      padding: 4px 11px;
       border-radius: 4px;
       border: 1px solid var(--border);
       background-color: var(--bg);
@@ -805,15 +793,8 @@
     }
 
     .domain-meta {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.94rem;
       color: var(--text-primary);
-    }
-
-    .coming-soon-meta {
-      font-size: 0.84rem;
-      font-style: italic;
-      color: var(--text-secondary);
     }
 
     /* =========================================================================
@@ -822,7 +803,7 @@
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0 44px;
-      font-size: 0.8rem;
+      font-size: 0.88rem;
       color: var(--text-secondary);
     }
 
@@ -841,40 +822,13 @@
     }
 
     .footer-glyph {
-      font-family: var(--font-serif);
       font-style: italic;
-      font-size: 0.95rem;
+      font-size: 1rem;
       color: var(--text-primary);
     }
 
     .footer-right {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-    }
-
-    /* =========================================================================
-       SUBTLE FADE-IN ANIMATION
-       ========================================================================= */
-    .reveal {
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 500ms ease, transform 500ms ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-      html {
-        scroll-behavior: auto;
-      }
+      font-size: 0.84rem;
     }
 
     /* =========================================================================
@@ -886,7 +840,7 @@
       }
 
       .nav-links a {
-        font-size: 0.8rem;
+        font-size: 0.84rem;
       }
 
       .hero {
@@ -915,8 +869,6 @@
        ========================================================================= -->
   <header>
     <div class="container nav-inner">
-      <!-- NOTE: Once epsilx-Final.svg is delivered, you can replace this inline
-           brand mark + text with an <img> or inline <svg> lockup. -->
       <a href="#" class="brand" aria-label="EpsilX Home">
         <span class="brand-mark" aria-hidden="true"><span class="math-ex">&epsilon;<sub>x</sub></span></span>
         <span class="brand-name">EpsilX</span>
@@ -939,7 +891,6 @@
           aria-label="Toggle dark mode"
           title="Toggle light / dark theme"
         >
-          <!-- Sun / Moon icon swapped via JS -->
           <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
@@ -950,9 +901,9 @@
 
   <main class="container">
     <!-- =======================================================================
-         HERO SECTION
+         HERO SECTION + FIG. 01 CLOSED-LOOP TRACKING CANVAS
          ======================================================================= -->
-    <section class="hero reveal visible">
+    <section class="hero">
       <div class="eyebrow">
         <span class="eyebrow-dot" aria-hidden="true"></span>
         <span>Research &amp; Engineering &middot; epsilx.com</span>
@@ -966,47 +917,46 @@
         on heavy, centralized infrastructure.
       </p>
 
-      <!-- Interactive Scientific Figure: Closed-Loop Spatial Tracking -->
       <figure class="figure-block">
         <div class="figure-frame">
           <div class="figure-header">
-            <span class="figure-title">FIG. 01 &mdash; CLOSED-LOOP TRACKING (&epsilon;<sub>x</sub> &rarr; 0)</span>
+            <span class="figure-title">FIG. 01 &mdash; CLOSED-LOOP TRACKING (<span class="math-ex">&epsilon;<sub>x</sub></span> &rarr; 0)</span>
             <div class="mode-switch" role="group" aria-label="Simulation mode">
               <button type="button" id="btnAuto" class="mode-btn active">Auto</button>
               <button type="button" id="btnInteractive" class="mode-btn">Interactive</button>
             </div>
           </div>
 
-          <div class="canvas-wrap" id="canvasWrap" title="Move pointer or tap to set target coordinate x_desired">
+          <div class="canvas-wrap" id="canvasWrap" title="Move pointer or tap to set target coordinate">
             <canvas id="trackingCanvas"></canvas>
           </div>
 
           <div class="figure-readout" aria-live="off">
             <div class="readout-item">
-              <span class="readout-label">x<sub>desired</sub> (target)</span>
+              <span class="readout-label"><i>x</i><sub>desired</sub> (target)</span>
               <span class="readout-value" id="readoutTarget">(+0.00, +0.00)</span>
             </div>
             <div class="readout-item">
-              <span class="readout-label">x<sub>actual</sub> (agent)</span>
+              <span class="readout-label"><i>x</i><sub>actual</sub> (agent)</span>
               <span class="readout-value" id="readoutActual">(+0.00, +0.00)</span>
             </div>
             <div class="readout-item">
-              <span class="readout-label">&epsilon;<sub>x</sub> = x<sub>desired</sub> &minus; x<sub>actual</sub></span>
-              <span class="readout-value highlight">&Vert;&epsilon;<sub>x</sub>&Vert; = <span id="readoutErrorVal">0.000</span></span>
+              <span class="readout-label"><i>&epsilon;</i><sub>x</sub> = <i>x</i><sub>desired</sub> &minus; <i>x</i><sub>actual</sub></span>
+              <span class="readout-value highlight">&Vert;<i>&epsilon;</i><sub>x</sub>&Vert; = <span id="readoutErrorVal">0.000</span></span>
             </div>
           </div>
         </div>
 
         <figcaption class="figure-caption">
-          Real-time critically damped feedback controller. Move your pointer or tap anywhere in the coordinate plane to set a target state x<sub>desired</sub> and observe tracking error &epsilon;<sub>x</sub> converge toward zero.
+          Real-time critically damped feedback controller. Move your pointer or tap anywhere in the coordinate plane to set a target state <i>x</i><sub>desired</sub> and observe tracking error <i>&epsilon;</i><sub>x</sub> converge toward zero.
         </figcaption>
       </figure>
     </section>
 
     <!-- =======================================================================
-         SECTION 01 — MISSION
+         SECTION 01 — MISSION + FIG. 02 AT THE NEXUS
          ======================================================================= -->
-    <section id="mission" class="editorial-section reveal">
+    <section id="mission" class="editorial-section">
       <div class="section-header">
         <span class="section-index">01</span>
         <h2>Mission</h2>
@@ -1025,14 +975,13 @@
         </p>
       </div>
 
-      <!-- FIG. 02 — Interactive 3-Circle Bubbled Nexus Diagram -->
       <figure class="figure-block nexus-figure">
         <div class="figure-frame">
           <div class="figure-header">
-            <span class="figure-title">FIG. 02 &mdash; EPSILX NEXUS (RESEARCH &middot; ENGINEERING &middot; INNOVATION)</span>
-            <div class="mode-switch" role="group" aria-label="Nexus focus">
-              <button type="button" class="mode-btn nexus-pill active" data-target="nexus">Nexus</button>
-              <button type="button" class="mode-btn nexus-pill" data-target="rd">R&amp;D</button>
+            <span class="figure-title">FIG. 02 &mdash; AT THE NEXUS (RESEARCH &middot; ENGINEERING &middot; INNOVATION)</span>
+            <div class="mode-switch" role="group" aria-label="Nexus pillar selector">
+              <button type="button" class="mode-btn nexus-pill active" data-target="nexus"><i>&epsilon;</i><sub>x</sub> Nexus</button>
+              <button type="button" class="mode-btn nexus-pill" data-target="rd">Research (R&amp;D)</button>
               <button type="button" class="mode-btn nexus-pill" data-target="engineering">Engineering</button>
               <button type="button" class="mode-btn nexus-pill" data-target="innovation">Innovation</button>
             </div>
@@ -1086,7 +1035,7 @@
                 <text x="446" y="266" text-anchor="middle" fill="var(--text-secondary)" font-size="12.5" font-style="italic">Small-Scale Deployment</text>
               </g>
 
-              <!-- Central Intersection Medallion: ε_x / EpsilX -->
+              <!-- Central Triple-Intersection Medallion: ε_x / EpsilX -->
               <g class="nexus-group" data-node="nexus" tabindex="0" role="button" aria-label="EpsilX Central Nexus">
                 <circle cx="340" cy="184" r="46" fill="var(--medallion-bg)" stroke="var(--medallion-stroke)" stroke-width="1.6" />
                 <circle cx="340" cy="184" r="40" fill="none" stroke="var(--border)" stroke-width="0.75" stroke-dasharray="2 2" />
@@ -1101,31 +1050,31 @@
           <div class="nexus-readout" aria-live="polite">
             <span class="nexus-readout-tag" id="nexusReadoutTag">EpsilX Nexus</span>
             <span class="nexus-readout-desc" id="nexusReadoutDesc">
-              EpsilX operates at the convergence of fundamental Research (R&amp;D), disciplined Edge Engineering, and real-world Innovation—turning small-scale physical AI into dependable autonomous systems.
+              EpsilX operates at the triple intersection of fundamental Research (R&amp;D), disciplined Edge Engineering, and real-world Innovation—turning small-scale physical AI into dependable autonomous systems.
             </span>
           </div>
         </div>
 
         <figcaption class="figure-caption">
-          Select or hover over any domain bubble or the central &epsilon;<sub>x</sub> medallion to inspect how Research (R&amp;D), Engineering, and Innovation converge at EpsilX.
+          Select or hover over any domain bubble or the central <i>&epsilon;</i><sub>x</sub> medallion to inspect how Research (R&amp;D), Engineering, and Innovation converge at EpsilX.
         </figcaption>
       </figure>
     </section>
 
     <!-- =======================================================================
-         SECTION 02 — WHY εₓ (EPSILON X)
+         SECTION 02 — WHY ε_x (EPSILON X)
          ======================================================================= -->
-    <section id="epsilon-x" class="editorial-section reveal">
+    <section id="epsilon-x" class="editorial-section">
       <div class="section-header">
         <span class="section-index">02</span>
-        <h2>Why &epsilon;<sub>x</sub> (Epsilon<sub>x</sub>)</h2>
+        <h2>Why <span class="math-ex">&epsilon;<sub>x</sub></span> (Epsilon X)</h2>
       </div>
 
       <div class="spec-list">
         <div class="spec-row">
           <div class="spec-symbol">
-            <span class="math-ex">&epsilon;<sub>x</sub></span>
-            <span class="spec-formula">lim<sub>x&rarr;0</sub> &epsilon;<sub>x</sub> = 0</span>
+            <i>&epsilon;</i>
+            <span class="spec-formula">lim<sub>x&rarr;0</sub> &epsilon;(x) = 0</span>
           </div>
           <div class="spec-body">
             <h3>Tight Tolerances</h3>
@@ -1152,7 +1101,7 @@
 
         <div class="spec-row">
           <div class="spec-symbol">
-            <span class="math-ex">&epsilon;<sub>x</sub></span> &amp; Strain
+            <span class="math-ex">&epsilon;<sub>x</sub></span>(<i>s</i>) &amp; Strain
             <span class="spec-formula">&epsilon;<sub>x</sub> = &Delta;L<sub>x</sub> / L<sub>x</sub></span>
           </div>
           <div class="spec-body">
@@ -1167,9 +1116,9 @@
     </section>
 
     <!-- =======================================================================
-         SECTION 03 — FOCUS AREAS
+         SECTION 03 — FOCUS AREAS + STEALTH MOZILLA FELLOWSHIPS INITIATIVE
          ======================================================================= -->
-    <section id="research" class="editorial-section reveal">
+    <section id="research" class="editorial-section">
       <div class="section-header">
         <span class="section-index">03</span>
         <h2>Focus Areas</h2>
@@ -1210,19 +1159,18 @@
         </article>
       </div>
 
-      <!-- Stealth Mozilla Foundation Fellowships Initiative Card -->
       <aside class="initiative-card" aria-label="Selected Initiative">
         <div class="initiative-meta">
-          <span class="initiative-eyebrow">Selected Initiative &middot; Mozilla Foundation Fellowships</span>
-          <span class="initiative-pill">Under Review &middot; Stealth</span>
+          <span class="initiative-eyebrow">Mozilla Foundation Fellowships &middot; Submission</span>
+          <span class="initiative-pill">In Review</span>
         </div>
-        <h3>Open &amp; Sovereign Voice-to-Action (&epsilon;<sub>x</sub>)</h3>
+        <h3>Open &amp; Sovereign Voice-to-Action (<span class="math-ex">&epsilon;<sub>x</sub></span>)</h3>
         <p>
-          An active small-scale agentic and physical AI initiative submitted to the Mozilla
-          Foundation Fellowships, exploring open, sovereign voice-to-action intelligence built
-          for underserved linguistic communities and resource-constrained edge environments.
-          Technical architectures, target scope, and deployment details remain undisclosed
-          while under review.
+          EpsilX has submitted a public-interest research initiative to the Mozilla Foundation
+          Fellowships exploring lightweight, open, and sovereign voice-to-action intelligence
+          designed to run reliably in resource-constrained environments and expand accessible
+          human-machine interaction. Technical specifications remain confidential during
+          fellowship review.
         </p>
       </aside>
     </section>
@@ -1230,7 +1178,7 @@
     <!-- =======================================================================
          SECTION 04 — CONTACT & UPDATES
          ======================================================================= -->
-    <section id="contact" class="editorial-section reveal">
+    <section id="contact" class="editorial-section">
       <div class="section-header">
         <span class="section-index">04</span>
         <h2>Contact &amp; Updates</h2>
@@ -1247,7 +1195,6 @@
         <div class="contact-row">
           <span class="contact-label">Direct Email</span>
           <div class="contact-actions">
-            <!-- NOTE: Temporary contact email; update href, text, and JS EMAIL_ADDRESS later -->
             <a href="mailto:gtfrans2re@fedoraproject.org" class="email-link">
               gtfrans2re@fedoraproject.org
             </a>
@@ -1255,12 +1202,16 @@
           </div>
         </div>
 
-        <div class="contact-row">
-          <span class="contact-label">Inquiry Form</span>
-          <!-- NOTE: Once your Google Form is ready, replace the span below with:
-               <a href="https://forms.gle/YOUR-FORM-ID" target="_blank" rel="noopener noreferrer" class="email-link">Submit an inquiry &rarr;</a> -->
-          <span class="coming-soon-meta">Google Form &mdash; coming soon</span>
-        </div>
+        <!-- ===================================================================
+             GOOGLE FORM PLACEHOLDER
+             When ready, uncomment the block below and replace YOUR-FORM-ID:
+             <div class="contact-row">
+               <span class="contact-label">Collaborate / Stay Updated</span>
+               <a href="https://forms.gle/YOUR-FORM-ID" target="_blank" rel="noopener noreferrer" class="email-link">
+                 Open Inquiry Form &rarr;
+               </a>
+             </div>
+             =================================================================== -->
 
         <div class="contact-row">
           <span class="contact-label">Domain</span>
@@ -1276,7 +1227,7 @@
   <footer>
     <div class="container footer-inner">
       <div class="footer-left">
-        <span class="footer-glyph">&epsilon;<sub>x</sub></span>
+        <span class="footer-glyph"><span class="math-ex">&epsilon;<sub>x</sub></span></span>
         <span>&middot; EpsilX &mdash; Robotics, Physical AI, and Agentic AI at the Small Scale.</span>
       </div>
       <div class="footer-right">
@@ -1286,348 +1237,416 @@
   </footer>
 
   <!-- =========================================================================
-       INTERACTIVE SCRIPTS (THEME TOGGLE, COPY EMAIL, CLOSED-LOOP CANVAS)
+       INDEPENDENT, FAULT-ISOLATED INTERACTIVE MODULES
        ========================================================================= -->
   <script>
-    (function () {
-      "use strict";
+    /* -------------------------------------------------------------------------
+       MODULE 1: LIGHT / DARK THEME TOGGLE
+       ------------------------------------------------------------------------- */
+    try {
+      (function () {
+        "use strict";
+        const root = document.documentElement;
+        const themeToggle = document.getElementById("themeToggle");
+        const themeIcon = document.getElementById("themeIcon");
+        if (!themeToggle || !themeIcon) return;
 
-      /* -----------------------------------------------------------------------
-         1. LIGHT / DARK THEME TOGGLE
-         ----------------------------------------------------------------------- */
-      const root = document.documentElement;
-      const themeToggle = document.getElementById("themeToggle");
-      const themeIcon = document.getElementById("themeIcon");
+        const MOON_PATH = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+        const SUN_PATH =
+          '<circle cx="12" cy="12" r="5"></circle>' +
+          '<line x1="12" y1="1" x2="12" y2="3"></line>' +
+          '<line x1="12" y1="21" x2="12" y2="23"></line>' +
+          '<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>' +
+          '<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>' +
+          '<line x1="1" y1="12" x2="3" y2="12"></line>' +
+          '<line x1="21" y1="12" x2="23" y2="12"></line>' +
+          '<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>' +
+          '<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
 
-      const MOON_PATH = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
-      const SUN_PATH =
-        '<circle cx="12" cy="12" r="5"></circle>' +
-        '<line x1="12" y1="1" x2="12" y2="3"></line>' +
-        '<line x1="12" y1="21" x2="12" y2="23"></line>' +
-        '<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>' +
-        '<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>' +
-        '<line x1="1" y1="12" x2="3" y2="12"></line>' +
-        '<line x1="21" y1="12" x2="23" y2="12"></line>' +
-        '<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>' +
-        '<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+        function applyTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          themeIcon.innerHTML = theme === "dark" ? SUN_PATH : MOON_PATH;
+          try {
+            localStorage.setItem("epsilx-theme", theme);
+          } catch (e) {}
+        }
 
-      function applyTheme(theme) {
-        root.setAttribute("data-theme", theme);
-        themeIcon.innerHTML = theme === "dark" ? SUN_PATH : MOON_PATH;
         try {
-          localStorage.setItem("epsilx-theme", theme);
+          const saved = localStorage.getItem("epsilx-theme");
+          if (saved === "dark" || saved === "light") {
+            applyTheme(saved);
+          }
         } catch (e) {
-          // Ignore storage restrictions
+          applyTheme("light");
         }
-      }
 
-      // Initialize from saved preference (defaulting to archival light mode)
-      try {
-        const saved = localStorage.getItem("epsilx-theme");
-        if (saved === "dark" || saved === "light") {
-          applyTheme(saved);
-        }
-      } catch (e) {
-        applyTheme("light");
-      }
+        themeToggle.addEventListener("click", function () {
+          const current = root.getAttribute("data-theme");
+          applyTheme(current === "dark" ? "light" : "dark");
+        });
+      })();
+    } catch (err) {}
 
-      themeToggle.addEventListener("click", function () {
-        const current = root.getAttribute("data-theme");
-        applyTheme(current === "dark" ? "light" : "dark");
-      });
+    /* -------------------------------------------------------------------------
+       MODULE 2: CLICK-TO-COPY EMAIL (Clipboard API + safe textarea fallback)
+       ------------------------------------------------------------------------- */
+    try {
+      (function () {
+        "use strict";
+        const copyBtn = document.getElementById("copyEmailBtn");
+        if (!copyBtn) return;
 
-      /* -----------------------------------------------------------------------
-         2. CLICK-TO-COPY EMAIL (iframe-safe execCommand fallback)
-         ----------------------------------------------------------------------- */
-      const copyBtn = document.getElementById("copyEmailBtn");
-      const EMAIL_ADDRESS = "gtfrans2re@fedoraproject.org";
+        const EMAIL_ADDRESS = "gtfrans2re@fedoraproject.org";
 
-      copyBtn.addEventListener("click", function () {
-        const textarea = document.createElement("textarea");
-        textarea.value = EMAIL_ADDRESS;
-        textarea.setAttribute("readonly", "");
-        textarea.style.position = "absolute";
-        textarea.style.left = "-9999px";
-        document.body.appendChild(textarea);
-        textarea.select();
-        try {
-          document.execCommand("copy");
+        function showCopied() {
           copyBtn.textContent = "Copied";
           copyBtn.classList.add("copied");
           setTimeout(function () {
             copyBtn.textContent = "Copy";
             copyBtn.classList.remove("copied");
           }, 1800);
-        } catch (err) {
-          copyBtn.textContent = "Error";
         }
-        document.body.removeChild(textarea);
-      });
 
-      /* -----------------------------------------------------------------------
-         3B. INTERACTIVE 3-CIRCLE NEXUS DIAGRAM (FIG. 02)
-         ----------------------------------------------------------------------- */
-      const nexusSvg = document.getElementById("nexusSvg");
-      const nexusPills = document.querySelectorAll(".nexus-pill");
-      const nexusGroups = document.querySelectorAll(".nexus-group");
-      const nexusReadoutTag = document.getElementById("nexusReadoutTag");
-      const nexusReadoutDesc = document.getElementById("nexusReadoutDesc");
-
-      const NEXUS_CONTENT = {
-        nexus: {
-          tag: "EpsilX Nexus",
-          desc: "EpsilX operates at the convergence of fundamental Research (R&D), disciplined Edge Engineering, and real-world Innovation—turning small-scale physical AI into dependable autonomous systems."
-        },
-        rd: {
-          tag: "Research (R&D)",
-          desc: "Advancing foundations in compact embodied perception, bounded sim-to-real transfer, and agentic reasoning tailored for resource-constrained physical environments."
-        },
-        engineering: {
-          tag: "Engineering",
-          desc: "Translating theory into deterministic, low-latency closed-loop control, resilient embedded software, and tightly integrated small-scale robotic hardware."
-        },
-        innovation: {
-          tag: "Innovation",
-          desc: "Delivering practical, sovereign small-scale autonomous intelligence where conventional cloud-heavy robotics cannot reliably operate."
+        function fallbackCopy() {
+          const textarea = document.createElement("textarea");
+          textarea.value = EMAIL_ADDRESS;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "absolute";
+          textarea.style.left = "-9999px";
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            document.execCommand("copy");
+            showCopied();
+          } catch (e) {
+            copyBtn.textContent = "Error";
+          }
+          document.body.removeChild(textarea);
         }
-      };
 
-      function setNexusFocus(key) {
-        if (!NEXUS_CONTENT[key]) return;
-        nexusSvg.setAttribute("data-focus", key);
-        nexusPills.forEach(function (btn) {
-          btn.classList.toggle("active", btn.getAttribute("data-target") === key);
-        });
-        nexusReadoutTag.textContent = NEXUS_CONTENT[key].tag;
-        nexusReadoutDesc.textContent = NEXUS_CONTENT[key].desc;
-      }
-
-      nexusPills.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          setNexusFocus(btn.getAttribute("data-target"));
-        });
-      });
-
-      nexusGroups.forEach(function (group) {
-        const node = group.getAttribute("data-node");
-        group.addEventListener("mouseenter", function () {
-          setNexusFocus(node);
-        });
-        group.addEventListener("click", function () {
-          setNexusFocus(node);
-        });
-        group.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setNexusFocus(node);
+        copyBtn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(EMAIL_ADDRESS).then(showCopied).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
           }
         });
-      });
+      })();
+    } catch (err) {}
 
-      /* -----------------------------------------------------------------------
-         4. CLOSED-LOOP TRACKING VISUALIZATION (HTML5 CANVAS)
-         ----------------------------------------------------------------------- */
-      const canvas = document.getElementById("trackingCanvas");
-      const wrap = document.getElementById("canvasWrap");
-      const ctx = canvas.getContext("2d");
+    /* -------------------------------------------------------------------------
+       MODULE 3: FIG. 01 CLOSED-LOOP TRACKING CANVAS (IMMEDIATE INITIALIZATION)
+       ------------------------------------------------------------------------- */
+    try {
+      (function () {
+        "use strict";
+        const root = document.documentElement;
+        const canvas = document.getElementById("trackingCanvas");
+        const wrap = document.getElementById("canvasWrap");
+        if (!canvas || !wrap) return;
 
-      const btnAuto = document.getElementById("btnAuto");
-      const btnInteractive = document.getElementById("btnInteractive");
-      const readoutTarget = document.getElementById("readoutTarget");
-      const readoutActual = document.getElementById("readoutActual");
-      const readoutErrorVal = document.getElementById("readoutErrorVal");
-        canvas.height = Math.max(1, Math.floor(height * dpr));
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
 
-      function toCanvasX(nx) {
-        return width * 0.5 + nx * (width * 0.42);
-      }
+        const btnAuto = document.getElementById("btnAuto");
+        const btnInteractive = document.getElementById("btnInteractive");
+        const readoutTarget = document.getElementById("readoutTarget");
+        const readoutActual = document.getElementById("readoutActual");
+        const readoutErrorVal = document.getElementById("readoutErrorVal");
 
-      function toCanvasY(ny) {
-        return height * 0.5 - ny * (height * 0.38);
-      }
+        let width = 680;
+        let height = 240;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      function fromClientCoords(clientX, clientY) {
-        const rect = canvas.getBoundingClientRect();
-        const px = clientX - rect.left;
-        const py = clientY - rect.top;
-        const nx = Math.max(-1, Math.min(1, (px - width * 0.5) / (width * 0.42)));
-        const ny = Math.max(-1, Math.min(1, (height * 0.5 - py) / (height * 0.38)));
-        return { x: nx, y: ny };
-      }
+        const target = { x: 0.35, y: 0.18 };
+        const agent = { x: -0.45, y: -0.25, vx: 0, vy: 0 };
+        const trail = [];
+        const MAX_TRAIL = 48;
 
-      function handlePointer(clientX, clientY) {
-        setMode("interactive");
-        const pos = fromClientCoords(clientX, clientY);
-        target.x = pos.x;
-        target.y = pos.y;
-      }
+        let mode = "auto";
+        let autoTime = 0;
+        let lastTime = performance.now();
 
-      canvas.addEventListener("pointermove", function (e) {
-        if (mode === "interactive" || e.buttons > 0) {
+        function setMode(nextMode) {
+          mode = nextMode;
+          if (btnAuto) btnAuto.classList.toggle("active", mode === "auto");
+          if (btnInteractive) btnInteractive.classList.toggle("active", mode === "interactive");
+        }
+
+        if (btnAuto) {
+          btnAuto.addEventListener("click", function () {
+            setMode("auto");
+          });
+        }
+        if (btnInteractive) {
+          btnInteractive.addEventListener("click", function () {
+            setMode("interactive");
+          });
+        }
+
+        function resizeCanvas() {
+          const rect = wrap.getBoundingClientRect();
+          const measuredW = rect.width || (wrap.parentElement ? wrap.parentElement.clientWidth : 0) || 680;
+          const measuredH = rect.height || 240;
+          width = measuredW;
+          height = measuredH;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.max(1, Math.floor(width * dpr));
+          canvas.height = Math.max(1, Math.floor(height * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function toCanvasX(nx) {
+          return width * 0.5 + nx * (width * 0.42);
+        }
+
+        function toCanvasY(ny) {
+          return height * 0.5 - ny * (height * 0.38);
+        }
+
+        function fromClientCoords(clientX, clientY) {
+          const rect = canvas.getBoundingClientRect();
+          const px = clientX - rect.left;
+          const py = clientY - rect.top;
+          const nx = Math.max(-1, Math.min(1, (px - width * 0.5) / (width * 0.42)));
+          const ny = Math.max(-1, Math.min(1, (height * 0.5 - py) / (height * 0.38)));
+          return { x: nx, y: ny };
+        }
+
+        function handlePointer(clientX, clientY) {
+          setMode("interactive");
+          const pos = fromClientCoords(clientX, clientY);
+          target.x = pos.x;
+          target.y = pos.y;
+        }
+
+        canvas.addEventListener("pointermove", function (e) {
+          if (mode === "interactive" || e.buttons > 0) {
+            handlePointer(e.clientX, e.clientY);
+          }
+        });
+
+        canvas.addEventListener("pointerdown", function (e) {
           handlePointer(e.clientX, e.clientY);
-        }
-      });
+        });
 
-      canvas.addEventListener("pointerdown", function (e) {
-        handlePointer(e.clientX, e.clientY);
-      });
-
-      function formatSigned(val) {
-        const fixed = Math.abs(val) < 0.005 ? "0.00" : Math.abs(val).toFixed(2);
-        return (val < -0.005 ? "-" : "+") + fixed;
-      }
-
-      function getThemeColors() {
-        const styles = getComputedStyle(root);
-        return {
-          bg: styles.getPropertyValue("--canvas-bg").trim(),
-          grid: styles.getPropertyValue("--canvas-grid").trim(),
-          axis: styles.getPropertyValue("--canvas-axis").trim(),
-          trail: styles.getPropertyValue("--canvas-trail").trim(),
-          target: styles.getPropertyValue("--canvas-target").trim(),
-          agent: styles.getPropertyValue("--canvas-agent").trim(),
-          error: styles.getPropertyValue("--canvas-error").trim(),
-          text: styles.getPropertyValue("--text-secondary").trim()
-        };
-      }
-
-      function step(now) {
-        const dt = Math.min((now - lastTime) / 1000, 0.05);
-        lastTime = now;
-
-        // Gentle autonomous waypoint trajectory in Auto mode
-        if (mode === "auto") {
-          autoTime += dt * 0.42;
-          target.x = 0.68 * Math.sin(autoTime) * Math.cos(autoTime * 0.45);
-          target.y = 0.58 * Math.sin(autoTime * 0.72 + 0.6);
+        function formatSigned(val) {
+          const fixed = Math.abs(val) < 0.005 ? "0.00" : Math.abs(val).toFixed(2);
+          return (val < -0.005 ? "-" : "+") + fixed;
         }
 
-        // Critically damped PD feedback controller: a = kp * e - kd * v
-        const ex = target.x - agent.x;
-        const ey = target.y - agent.y;
-        const kp = 26.0;
-        const kd = 2.0 * Math.sqrt(kp); // critical damping
-
-        const ax = kp * ex - kd * agent.vx;
-        const ay = kp * ey - kd * agent.vy;
-
-        agent.vx += ax * dt;
-        agent.vy += ay * dt;
-        agent.x += agent.vx * dt;
-        agent.y += agent.vy * dt;
-
-        trail.push({ x: agent.x, y: agent.y });
-        if (trail.length > MAX_TRAIL) {
-          trail.shift();
+        function getThemeColors() {
+          const styles = getComputedStyle(root);
+          return {
+            bg: styles.getPropertyValue("--canvas-bg").trim() || "#F6F5F0",
+            grid: styles.getPropertyValue("--canvas-grid").trim() || "rgba(20, 20, 19, 0.06)",
+            axis: styles.getPropertyValue("--canvas-axis").trim() || "rgba(20, 20, 19, 0.16)",
+            trail: styles.getPropertyValue("--canvas-trail").trim() || "rgba(18, 78, 216, 0.28)",
+            target: styles.getPropertyValue("--canvas-target").trim() || "#124ED8",
+            agent: styles.getPropertyValue("--canvas-agent").trim() || "#141413",
+            error: styles.getPropertyValue("--canvas-error").trim() || "rgba(18, 78, 216, 0.55)"
+          };
         }
 
-        draw(ex, ey);
-        requestAnimationFrame(step);
-      }
+        function draw(ex, ey) {
+          const c = getThemeColors();
+          ctx.clearRect(0, 0, width, height);
 
-      function draw(ex, ey) {
-        const c = getThemeColors();
-        ctx.clearRect(0, 0, width, height);
+          ctx.fillStyle = c.bg;
+          ctx.fillRect(0, 0, width, height);
 
-        // Background
-        ctx.fillStyle = c.bg;
-        ctx.fillRect(0, 0, width, height);
+          ctx.strokeStyle = c.grid;
+          ctx.lineWidth = 1;
+          const stepX = width / 12;
+          const stepY = height / 6;
 
-        // Subtle coordinate grid
-        ctx.strokeStyle = c.grid;
-        ctx.lineWidth = 1;
-        const stepX = width / 12;
-        const stepY = height / 6;
-
-        ctx.beginPath();
-        for (let x = stepX; x < width; x += stepX) {
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, height);
-        }
-        for (let y = stepY; y < height; y += stepY) {
-          ctx.moveTo(0, y);
-          ctx.lineTo(width, y);
-        }
-        ctx.stroke();
-
-        // Center axes
-        ctx.strokeStyle = c.axis;
-        ctx.beginPath();
-        ctx.moveTo(0, height * 0.5);
-        ctx.lineTo(width, height * 0.5);
-        ctx.moveTo(width * 0.5, 0);
-        ctx.lineTo(width * 0.5, height);
-        ctx.stroke();
-
-        const tx = toCanvasX(target.x);
-        const ty = toCanvasY(target.y);
-        const ax = toCanvasX(agent.x);
-        const ay = toCanvasY(agent.y);
-
-        // Agent motion trail
-        if (trail.length > 1) {
           ctx.beginPath();
-          for (let i = 0; i < trail.length; i++) {
-            const px = toCanvasX(trail[i].x);
-            const py = toCanvasY(trail[i].y);
-            if (i === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
+          for (let x = stepX; x < width; x += stepX) {
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, height);
           }
-          ctx.strokeStyle = c.trail;
-          ctx.lineWidth = 1.5;
+          for (let y = stepY; y < height; y += stepY) {
+            ctx.moveTo(0, y);
+            ctx.lineTo(width, y);
+          }
           ctx.stroke();
+
+          ctx.strokeStyle = c.axis;
+          ctx.beginPath();
+          ctx.moveTo(0, height * 0.5);
+          ctx.lineTo(width, height * 0.5);
+          ctx.moveTo(width * 0.5, 0);
+          ctx.lineTo(width * 0.5, height);
+          ctx.stroke();
+
+          const tx = toCanvasX(target.x);
+          const ty = toCanvasY(target.y);
+          const ax = toCanvasX(agent.x);
+          const ay = toCanvasY(agent.y);
+
+          if (trail.length > 1) {
+            ctx.beginPath();
+            for (let i = 0; i < trail.length; i++) {
+              const px = toCanvasX(trail[i].x);
+              const py = toCanvasY(trail[i].y);
+              if (i === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.strokeStyle = c.trail;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = c.error;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.strokeStyle = c.target;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.arc(tx, ty, 7, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(tx - 11, ty);
+          ctx.lineTo(tx - 4, ty);
+          ctx.moveTo(tx + 4, ty);
+          ctx.lineTo(tx + 11, ty);
+          ctx.moveTo(tx, ty - 11);
+          ctx.lineTo(tx, ty - 4);
+          ctx.moveTo(tx, ty + 4);
+          ctx.lineTo(tx, ty + 11);
+          ctx.stroke();
+
+          ctx.fillStyle = c.agent;
+          ctx.beginPath();
+          ctx.arc(ax, ay, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          const errNorm = Math.hypot(ex, ey);
+          if (readoutTarget) {
+            readoutTarget.textContent = "(" + formatSigned(target.x) + ", " + formatSigned(target.y) + ")";
+          }
+          if (readoutActual) {
+            readoutActual.textContent = "(" + formatSigned(agent.x) + ", " + formatSigned(agent.y) + ")";
+          }
+          if (readoutErrorVal) {
+            readoutErrorVal.textContent = errNorm.toFixed(3);
+          }
         }
 
-        // Error vector dashed line (ε_x)
-        ctx.save();
-        ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = c.error;
-        ctx.lineWidth = 1.25;
-        ctx.beginPath();
-        ctx.moveTo(ax, ay);
-        ctx.lineTo(tx, ty);
-        ctx.stroke();
-        ctx.restore();
+        function step(now) {
+          const dt = Math.min((now - lastTime) / 1000, 0.05);
+          lastTime = now;
 
-        // Target reticle (x_desired)
-        ctx.strokeStyle = c.target;
-        ctx.lineWidth = 1.25;
-        ctx.beginPath();
-        ctx.arc(tx, ty, 7, 0, Math.PI * 2);
-        ctx.stroke();
+          if (mode === "auto") {
+            autoTime += dt * 0.42;
+            target.x = 0.68 * Math.sin(autoTime) * Math.cos(autoTime * 0.45);
+            target.y = 0.58 * Math.sin(autoTime * 0.72 + 0.6);
+          }
 
-        ctx.beginPath();
-        ctx.moveTo(tx - 11, ty);
-        ctx.lineTo(tx - 4, ty);
-        ctx.moveTo(tx + 4, ty);
-        ctx.lineTo(tx + 11, ty);
-        ctx.moveTo(tx, ty - 11);
-        ctx.lineTo(tx, ty - 4);
-        ctx.moveTo(tx, ty + 4);
-        ctx.lineTo(tx, ty + 11);
-        ctx.stroke();
+          const ex = target.x - agent.x;
+          const ey = target.y - agent.y;
+          const kp = 26.0;
+          const kd = 2.0 * Math.sqrt(kp);
 
-        // Agent node (x_actual)
-        ctx.fillStyle = c.agent;
-        ctx.beginPath();
-        ctx.arc(ax, ay, 4.5, 0, Math.PI * 2);
-        ctx.fill();
+          const ax = kp * ex - kd * agent.vx;
+          const ay = kp * ey - kd * agent.vy;
 
-        // Update live tabular readouts
-        const errNorm = Math.hypot(ex, ey);
-        readoutTarget.textContent = "(" + formatSigned(target.x) + ", " + formatSigned(target.y) + ")";
-        readoutActual.textContent = "(" + formatSigned(agent.x) + ", " + formatSigned(agent.y) + ")";
-        readoutErrorVal.textContent = errNorm.toFixed(3);
-      }
+          agent.vx += ax * dt;
+          agent.vy += ay * dt;
+          agent.x += agent.vx * dt;
+          agent.y += agent.vy * dt;
 
-      window.addEventListener("resize", resizeCanvas);
-      window.onload = function () {
+          trail.push({ x: agent.x, y: agent.y });
+          if (trail.length > MAX_TRAIL) {
+            trail.shift();
+          }
+
+          draw(ex, ey);
+          requestAnimationFrame(step);
+        }
+
+        // Immediate initialization + lifecycle resize hooks
         resizeCanvas();
         requestAnimationFrame(step);
-      };
-    })();
+        window.addEventListener("resize", resizeCanvas);
+        document.addEventListener("DOMContentLoaded", resizeCanvas);
+        window.addEventListener("load", resizeCanvas);
+      })();
+    } catch (err) {}
+
+    /* -------------------------------------------------------------------------
+       MODULE 4: FIG. 02 INTERACTIVE 3-CIRCLE NEXUS DIAGRAM
+       ------------------------------------------------------------------------- */
+    try {
+      (function () {
+        "use strict";
+        const nexusSvg = document.getElementById("nexusSvg");
+        const nexusPills = document.querySelectorAll(".nexus-pill");
+        const nexusGroups = document.querySelectorAll(".nexus-group");
+        const nexusReadoutTag = document.getElementById("nexusReadoutTag");
+        const nexusReadoutDesc = document.getElementById("nexusReadoutDesc");
+        if (!nexusSvg || !nexusReadoutTag || !nexusReadoutDesc) return;
+
+        const NEXUS_CONTENT = {
+          nexus: {
+            tag: "EpsilX Nexus",
+            desc: "EpsilX operates at the triple intersection of fundamental Research (R&D), disciplined Edge Engineering, and real-world Innovation—turning small-scale physical AI into dependable autonomous systems."
+          },
+          rd: {
+            tag: "Research (R&D)",
+            desc: "Advancing foundations in compact embodied perception, bounded sim-to-real transfer, and agentic reasoning tailored for resource-constrained physical environments."
+          },
+          engineering: {
+            tag: "Engineering",
+            desc: "Translating theory into deterministic, low-latency closed-loop control, resilient embedded software, and tightly integrated small-scale robotic hardware."
+          },
+          innovation: {
+            tag: "Innovation",
+            desc: "Delivering practical, sovereign small-scale autonomous intelligence where conventional cloud-heavy robotics cannot reliably operate."
+          }
+        };
+
+        function setNexusFocus(key) {
+          if (!NEXUS_CONTENT[key]) return;
+          nexusSvg.setAttribute("data-focus", key);
+          nexusPills.forEach(function (btn) {
+            btn.classList.toggle("active", btn.getAttribute("data-target") === key);
+          });
+          nexusReadoutTag.textContent = NEXUS_CONTENT[key].tag;
+          nexusReadoutDesc.textContent = NEXUS_CONTENT[key].desc;
+        }
+
+        nexusPills.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setNexusFocus(btn.getAttribute("data-target"));
+          });
+        });
+
+        nexusGroups.forEach(function (group) {
+          const node = group.getAttribute("data-node");
+          group.addEventListener("mouseenter", function () {
+            setNexusFocus(node);
+          });
+          group.addEventListener("click", function () {
+            setNexusFocus(node);
+          });
+          group.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setNexusFocus(node);
+            }
+          });
+        });
+      })();
+    } catch (err) {}
   </script>
 </body>
 </html>
