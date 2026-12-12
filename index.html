@@ -12,8 +12,8 @@
   <meta name="author" content="EpsilX" />
   <link rel="canonical" href="https://epsilx.com/" />
 
-  <!-- Google Search Console Verification -->
-  <meta name="google-site-verification" content="PASTE_YOUR_GSC_VERIFICATION_CODE_HERE" />
+  <!-- Google Search Console Verification: uncomment and paste your verification code -->
+  <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" /> -->
 
   <!-- =========================================================================
        FAVICON
@@ -21,7 +21,7 @@
        /assets/epsilx-Icon.svg and replace the inline data-URI below with:
        <link rel="icon" type="image/svg+xml" href="/assets/epsilx-Icon.svg" />
        ========================================================================= -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141413'/%3E%3Ctext x='27' y='44' font-family='Georgia, serif' font-style='italic' font-size='35' fill='%23FAF9F6' text-anchor='middle'%3E%CE%B5%3C/text%3E%3Ctext x='45' y='50' font-family='Georgia, serif' font-style='italic' font-size='19' fill='%2306B6D4' text-anchor='middle'%3Ex%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141413'/%3E%3Ctext x='26' y='43' font-family='Georgia, serif' font-style='italic' font-size='35' fill='%23FAF9F6' text-anchor='middle'%3E%CE%B5%3C/text%3E%3Ctext x='45' y='51' font-family='Georgia, serif' font-style='italic' font-size='19' fill='%2306B6D4' text-anchor='middle'%3Ex%3C/text%3E%3C/svg%3E" />
 
   <!-- =========================================================================
        OPENGRAPH & TWITTER CARD METADATA
@@ -86,6 +86,7 @@
       --canvas-error: rgba(18, 78, 216, 0.55);
       --canvas-secondary: #0891B2;
       --canvas-tertiary: #059669;
+      --canvas-envelope: rgba(18, 78, 216, 0.10);
 
       /* FIG. 02 Nexus 4-circle bubble tokens (Light) */
       --bubble-rd-start: rgba(18, 78, 216, 0.22);
@@ -110,7 +111,7 @@
       --medallion-glow: rgba(18, 78, 216, 0.24);
 
       --font-main: "STIX Two Text", Georgia, "Times New Roman", serif;
-      --max-width: 740px;
+      --max-width: 780px;
       --radius: 6px;
       --transition: 180ms ease;
     }
@@ -132,6 +133,7 @@
       --canvas-error: rgba(6, 182, 212, 0.60);
       --canvas-secondary: #60A5FA;
       --canvas-tertiary: #34D399;
+      --canvas-envelope: rgba(6, 182, 212, 0.12);
 
       /* FIG. 02 Nexus 4-circle bubble tokens (Dark) */
       --bubble-rd-start: rgba(59, 130, 246, 0.26);
@@ -157,7 +159,7 @@
     }
 
     /* =========================================================================
-       RESET, BASE & UNIVERSAL TYPOGRAPHY
+       RESET, BASE & ZERO HORIZONTAL OVERFLOW GUARD
        ========================================================================= */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -168,17 +170,22 @@
     html {
       scroll-behavior: smooth;
       font-size: 16px;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
     body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       background-color: var(--bg);
       color: var(--text-primary);
       font-family: var(--font-main);
       line-height: 1.72;
       transition: background-color var(--transition), color var(--transition);
-      overflow-x: hidden;
     }
 
     button, input, textarea, select {
@@ -224,6 +231,13 @@
       padding: 0 24px;
     }
 
+    /* Ensure grid children & cards never force horizontal overflow */
+    main, section, figure, article, aside, .figure-frame, .triptych-grid > *,
+    .figure-readout > *, .spec-row > *, .pillar-item > *, .career-card, .contact-card {
+      min-width: 0;
+      max-width: 100%;
+    }
+
     /* =========================================================================
        STICKY TOP NAVIGATION BAR
        ========================================================================= */
@@ -231,6 +245,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
+      width: 100%;
       background-color: var(--bg);
       background-color: color-mix(in srgb, var(--bg) 92%, transparent);
       backdrop-filter: blur(8px);
@@ -253,6 +268,7 @@
       gap: 10px;
       font-weight: 600;
       letter-spacing: -0.01em;
+      flex-shrink: 0;
     }
 
     .brand-mark {
@@ -293,6 +309,7 @@
       font-size: 0.92rem;
       color: var(--text-secondary);
       padding: 6px 2px;
+      white-space: nowrap;
     }
 
     .nav-links a:hover,
@@ -304,6 +321,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
       width: 34px;
       height: 34px;
       border-radius: var(--radius);
@@ -336,7 +354,7 @@
        HERO SECTION
        ========================================================================= */
     .hero {
-      padding: 68px 0 56px;
+      padding: 64px 0 54px;
     }
 
     .eyebrow {
@@ -355,11 +373,12 @@
       height: 6px;
       border-radius: 50%;
       background-color: var(--accent);
+      flex-shrink: 0;
     }
 
     h1 {
       font-weight: 500;
-      font-size: clamp(2.25rem, 5.4vw, 3.25rem);
+      font-size: clamp(2.2rem, 5.4vw, 3.25rem);
       line-height: 1.12;
       letter-spacing: -0.02em;
       color: var(--text-primary);
@@ -370,12 +389,12 @@
       font-size: 1.12rem;
       line-height: 1.72;
       color: var(--text-secondary);
-      max-width: 650px;
-      margin-bottom: 38px;
+      max-width: 660px;
+      margin-bottom: 36px;
     }
 
     /* =========================================================================
-       SHARED SCIENTIFIC FIGURE FRAME (FIG. 01, FIG. 02 & FIG. 03)
+       SHARED SCIENTIFIC FIGURE FRAME (FIG. 01 – FIG. 04)
        ========================================================================= */
     .figure-frame {
       border: 1px solid var(--border);
@@ -401,7 +420,8 @@
       letter-spacing: 0.03em;
     }
 
-    .mode-switch {
+    .mode-switch,
+    .nexus-pills {
       display: inline-flex;
       align-items: center;
       flex-wrap: wrap;
@@ -410,6 +430,7 @@
       border-radius: 4px;
       padding: 2px;
       background-color: var(--bg);
+      max-width: 100%;
     }
 
     .mode-btn {
@@ -487,6 +508,78 @@
       font-size: 0.84rem;
       line-height: 1.55;
       color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       3-PANEL TRIPTYCH GRID (SHARED BY FIG. 01 & FIG. 04)
+       ========================================================================= */
+    .triptych-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background-color: var(--border);
+      gap: 1px;
+    }
+
+    .triptych-panel {
+      position: relative;
+      background-color: var(--canvas-bg);
+      height: 225px;
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .triptych-panel canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .panel-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-size: 0.67rem;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      background-color: color-mix(in srgb, var(--bg) 86%, transparent);
+      padding: 1px 6px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    .panel-status {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+      padding: 1px 6px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .panel-subreadout {
+      position: absolute;
+      bottom: 7px;
+      left: 8px;
+      right: 8px;
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      background-color: color-mix(in srgb, var(--bg) 84%, transparent);
+      padding: 2px 6px;
+      border-radius: 3px;
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* =========================================================================
@@ -577,21 +670,10 @@
       filter: drop-shadow(0 0 12px var(--medallion-glow));
     }
 
-    .nexus-bubble-rd {
-      animation: floatRD 7.5s ease-in-out infinite;
-    }
-
-    .nexus-bubble-eng {
-      animation: floatEng 8.4s ease-in-out infinite;
-    }
-
-    .nexus-bubble-inn {
-      animation: floatInn 8.0s ease-in-out infinite;
-    }
-
-    .nexus-bubble-dep {
-      animation: floatDep 8.8s ease-in-out infinite;
-    }
+    .nexus-bubble-rd { animation: floatRD 7.5s ease-in-out infinite; }
+    .nexus-bubble-eng { animation: floatEng 8.4s ease-in-out infinite; }
+    .nexus-bubble-inn { animation: floatInn 8.0s ease-in-out infinite; }
+    .nexus-bubble-dep { animation: floatDep 8.8s ease-in-out infinite; }
 
     .medallion-pulse {
       transform-origin: 340px 170px;
@@ -660,7 +742,7 @@
     }
 
     /* =========================================================================
-       SPECIFICATION LIST (WHY εₓ)
+       SPECIFICATION LIST (WHY εₓ) & FIG. 03 TRACKING
        ========================================================================= */
     .spec-list {
       border-top: 1px solid var(--border);
@@ -701,8 +783,12 @@
       line-height: 1.65;
     }
 
+    .tracking-figure {
+      margin-top: 32px;
+    }
+
     /* =========================================================================
-       RESEARCH PILLARS, FIG. 03 SYSTEMS TRIPTYCH & MOZILLA CARD
+       RESEARCH PILLARS, FIG. 04 FOCUS AREAS & MOZILLA CARD
        ========================================================================= */
     .pillar-list {
       display: flex;
@@ -736,93 +822,8 @@
       line-height: 1.65;
     }
 
-    /* FIG. 03 — Embodied & Agentic Systems Triptych */
-    .systems-figure {
+    .focus-figure {
       margin-top: 34px;
-    }
-
-    .systems-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      background-color: var(--border);
-      gap: 1px;
-    }
-
-    .systems-grid[data-view="mobile"],
-    .systems-grid[data-view="arm"],
-    .systems-grid[data-view="agent"] {
-      grid-template-columns: 1fr;
-    }
-
-    .systems-grid[data-view="mobile"] .system-panel:not([data-panel="mobile"]),
-    .systems-grid[data-view="arm"] .system-panel:not([data-panel="arm"]),
-    .systems-grid[data-view="agent"] .system-panel:not([data-panel="agent"]) {
-      display: none;
-    }
-
-    .system-panel {
-      position: relative;
-      background-color: var(--canvas-bg);
-      height: 215px;
-      overflow: hidden;
-      cursor: pointer;
-      touch-action: none;
-    }
-
-    .systems-grid[data-view="mobile"] .system-panel,
-    .systems-grid[data-view="arm"] .system-panel,
-    .systems-grid[data-view="agent"] .system-panel {
-      height: 270px;
-      cursor: crosshair;
-    }
-
-    .system-panel canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .panel-tag {
-      position: absolute;
-      top: 8px;
-      left: 9px;
-      font-size: 0.68rem;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-      background-color: color-mix(in srgb, var(--bg) 82%, transparent);
-      padding: 1px 6px;
-      border-radius: 3px;
-      border: 1px solid var(--border);
-      pointer-events: none;
-    }
-
-    .panel-status {
-      position: absolute;
-      top: 8px;
-      right: 9px;
-      font-size: 0.66rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      background-color: color-mix(in srgb, var(--bg) 88%, transparent);
-      padding: 1px 6px;
-      border-radius: 3px;
-      border: 1px solid var(--border);
-      pointer-events: none;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .panel-subreadout {
-      position: absolute;
-      bottom: 7px;
-      left: 9px;
-      font-size: 0.68rem;
-      color: var(--text-secondary);
-      background-color: color-mix(in srgb, var(--bg) 80%, transparent);
-      padding: 1px 6px;
-      border-radius: 3px;
-      pointer-events: none;
-      font-variant-numeric: tabular-nums;
     }
 
     .initiative-card {
@@ -883,7 +884,7 @@
       gap: 16px;
     }
 
-    .role-card {
+    .career-card {
       padding: 20px 22px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -891,11 +892,11 @@
       transition: border-color var(--transition);
     }
 
-    .role-card:hover {
+    .career-card:hover {
       border-color: var(--text-secondary);
     }
 
-    .role-header {
+    .career-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -904,7 +905,7 @@
       margin-bottom: 8px;
     }
 
-    .role-header h3 {
+    .career-header h3 {
       font-size: 1.1rem;
       font-weight: 600;
       color: var(--text-primary);
@@ -921,7 +922,7 @@
       padding: 2px 11px;
     }
 
-    .role-card p {
+    .career-card p {
       font-size: 0.98rem;
       line-height: 1.65;
       color: var(--text-secondary);
@@ -964,7 +965,8 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px 12px;
+      word-break: break-word;
     }
 
     .contact-label {
@@ -979,12 +981,14 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
+      max-width: 100%;
     }
 
     .email-link {
       font-size: 0.98rem;
       color: var(--accent);
       border-bottom: 1px solid transparent;
+      word-break: break-word;
     }
 
     .email-link:hover,
@@ -1054,19 +1058,72 @@
     }
 
     /* =========================================================================
-       RESPONSIVE ADJUSTMENTS
+       BULLETPROOF MOBILE CENTERING & ZERO HORIZONTAL OVERFLOW (<= 640px)
        ========================================================================= */
     @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      /* Sticky header: Brand top-left, Theme Toggle top-right (ALWAYS visible),
+         Nav links centered on full-width row below */
+      .nav-inner {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px 0 8px;
+        row-gap: 8px;
+        justify-content: space-between;
+      }
+
+      .brand {
+        order: 1;
+      }
+
+      .nav-right {
+        display: contents;
+      }
+
+      .theme-toggle {
+        order: 2;
+      }
+
+      header nav {
+        order: 3;
+        width: 100%;
+        border-top: 1px solid var(--border);
+        padding-top: 8px;
+      }
+
       .nav-links {
-        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        width: 100%;
       }
 
       .nav-links a {
-        font-size: 0.84rem;
+        font-size: 0.88rem;
+        padding: 4px 2px;
       }
 
       .hero {
-        padding: 48px 0 40px;
+        padding: 44px 0 38px;
+      }
+
+      section.editorial-section {
+        padding: 44px 0;
+      }
+
+      .figure-header {
+        justify-content: space-between;
+      }
+
+      .triptych-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .triptych-panel {
+        height: 220px;
       }
 
       .spec-row {
@@ -1076,19 +1133,27 @@
 
       .figure-readout {
         grid-template-columns: 1fr;
-        gap: 6px;
+        gap: 8px;
       }
 
       .canvas-wrap {
         height: 210px;
       }
 
-      .systems-grid {
-        grid-template-columns: 1fr;
+      .career-card,
+      .contact-card,
+      .initiative-card {
+        padding: 16px;
       }
 
-      .system-panel {
-        height: 210px;
+      .footer-inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .footer-left {
+        justify-content: center;
+        flex-wrap: wrap;
       }
     }
   </style>
@@ -1134,7 +1199,7 @@
 
   <main class="container">
     <!-- =======================================================================
-         HERO SECTION & FIG. 01 (CLOSED-LOOP TRACKING CANVAS)
+         HERO SECTION & FIG. 01 (EMBODIED & AGENTIC SYSTEMS TRIPTYCH)
          ======================================================================= -->
     <section class="hero">
       <div class="eyebrow">
@@ -1150,38 +1215,60 @@
         on heavy, centralized infrastructure.
       </p>
 
+      <!-- FIG. 01 — Embodied & Agentic Systems Triptych (Moved to Hero) -->
       <figure class="figure-block">
         <div class="figure-frame">
           <div class="figure-header">
-            <span class="figure-title">FIG. 01 &mdash; CLOSED-LOOP TRACKING (<span class="math-ex">&epsilon;<sub>x</sub></span> &rarr; 0)</span>
-            <div class="mode-switch" role="group" aria-label="Simulation mode">
-              <button type="button" id="btnAuto" class="mode-btn active">Auto</button>
-              <button type="button" id="btnInteractive" class="mode-btn">Interactive</button>
+            <span class="figure-title">FIG. 01 &mdash; EMBODIED &amp; AGENTIC SYSTEMS (<span class="math-ex">&epsilon;<sub>x</sub></span>)</span>
+            <div class="mode-switch" role="group" aria-label="Playback control">
+              <button type="button" id="fig1PlayPause" class="mode-btn active" aria-pressed="true">Pause</button>
             </div>
           </div>
 
-          <div class="canvas-wrap" id="canvasWrap" title="Move pointer or tap to set target coordinate">
-            <canvas id="trackingCanvas"></canvas>
+          <div class="triptych-grid" id="fig1Grid">
+            <!-- Panel 1: Mobile Robot (Rectilinear -> Circular Tracking) -->
+            <div class="triptych-panel" id="mobilePanel" title="Mobile robot closed-loop tracking">
+              <canvas id="mobileCanvas"></canvas>
+              <span class="panel-tag">01 &middot; Mobile Robot</span>
+              <span class="panel-status" id="mobilePhasePill">RECTILINEAR</span>
+              <span class="panel-subreadout">&Vert;<span class="math-ex">&epsilon;<sub>x</sub></span>&Vert; = <span id="mobileErrInline">0.000</span></span>
+            </div>
+
+            <!-- Panel 2: 6-DoF Articulated Robotic Arm -->
+            <div class="triptych-panel" id="armPanel" title="Move pointer or tap to steer 6-DoF end-effector target">
+              <canvas id="armCanvas"></canvas>
+              <span class="panel-tag">02 &middot; 6-DoF Arm</span>
+              <span class="panel-status">6-DOF</span>
+              <span class="panel-subreadout" id="armPoseInline">(+0.00, +0.00, +0.00)</span>
+            </div>
+
+            <!-- Panel 3: Voice-to-Action AI Agent -->
+            <div class="triptych-panel" id="agentPanel" title="Click or tap to trigger a voice-to-action pulse">
+              <canvas id="agentCanvas"></canvas>
+              <span class="panel-tag">03 &middot; Voice Agent</span>
+              <span class="panel-status" id="agentStagePill">LISTENING</span>
+              <span class="panel-subreadout">Voice &rarr; Parse &rarr; Ground &rarr; Act</span>
+            </div>
           </div>
 
           <div class="figure-readout" aria-live="off">
             <div class="readout-item">
-              <span class="readout-label"><i>x</i><sub>desired</sub> (target)</span>
-              <span class="readout-value" id="readoutTarget">(+0.00, +0.00)</span>
+              <span class="readout-label">Mobile Robot</span>
+              <span class="readout-value" id="sysReadoutMobile">Rectilinear &middot; &Vert;<span class="math-ex">&epsilon;<sub>x</sub></span>&Vert; = 0.000</span>
             </div>
             <div class="readout-item">
-              <span class="readout-label"><i>x</i><sub>actual</sub> (agent)</span>
-              <span class="readout-value" id="readoutActual">(+0.00, +0.00)</span>
+              <span class="readout-label">6-DoF Arm (<i>x,y,z</i> &middot; <i>&phi;,&theta;,&psi;</i>)</span>
+              <span class="readout-value" id="sysReadoutArm">(+0.00, +0.00, +0.00) &middot; (0&deg;, 0&deg;, 0&deg;)</span>
             </div>
             <div class="readout-item">
-              <span class="readout-label"><span class="math-ex">&epsilon;<sub>x</sub></span> = <i>x</i><sub>desired</sub> &minus; <i>x</i><sub>actual</sub></span>
-              <span class="readout-value highlight" id="readoutError">&Vert;<span class="math-ex">&epsilon;<sub>x</sub></span>&Vert; = <span id="readoutErrorVal">0.000</span></span>
+              <span class="readout-label">AI Agent Pipeline</span>
+              <span class="readout-value highlight" id="sysReadoutAgent">Acoustic &rarr; <span class="math-ex">&epsilon;<sub>x</sub></span> &rarr; Listening</span>
             </div>
           </div>
         </div>
 
         <figcaption class="figure-caption">
-          Real-time critically damped feedback controller. Move your pointer or tap anywhere in the coordinate plane to set a target state <i>x</i><sub>desired</sub> and observe tracking error <span class="math-ex">&epsilon;<sub>x</sub></span> converge toward zero.
+          FIG. 01 &mdash; Three small-scale EpsilX system archetypes: a compact mobile robot transitioning from rectilinear to circular closed-loop tracking, an articulated 6-DoF arm (move pointer or tap to steer), and a voice-to-action edge agent (tap to pulse acoustic intent).
         </figcaption>
       </figure>
     </section>
@@ -1213,7 +1300,7 @@
         <div class="figure-frame">
           <div class="figure-header">
             <span class="figure-title">FIG. 02 &mdash; AT THE NEXUS (<span class="math-ex">&epsilon;<sub>x</sub></span>)</span>
-            <div class="mode-switch" role="group" aria-label="Nexus pillar selector">
+            <div class="nexus-pills" role="group" aria-label="Nexus pillar selector">
               <button type="button" class="mode-btn nexus-pill active" data-target="overview">Overview</button>
               <button type="button" class="mode-btn nexus-pill" data-target="rd">Research (R&amp;D)</button>
               <button type="button" class="mode-btn nexus-pill" data-target="engineering">Engineering</button>
@@ -1309,7 +1396,7 @@
     </section>
 
     <!-- =======================================================================
-         SECTION 02 — WHY εₓ (EPSILON X)
+         SECTION 02 — WHY εₓ (EPSILON X) & FIG. 03 (CLOSED-LOOP TRACKING)
          ======================================================================= -->
     <section id="epsilon-x" class="editorial-section">
       <div class="section-header">
@@ -1360,10 +1447,46 @@
           </div>
         </div>
       </div>
+
+      <!-- FIG. 03 — Interactive Closed-Loop Tracking Canvas -->
+      <figure class="figure-block tracking-figure">
+        <div class="figure-frame">
+          <div class="figure-header">
+            <span class="figure-title">FIG. 03 &mdash; CLOSED-LOOP TRACKING (<span class="math-ex">&epsilon;<sub>x</sub></span> &rarr; 0)</span>
+            <div class="mode-switch" role="group" aria-label="Simulation mode">
+              <button type="button" id="btnAuto" class="mode-btn active">Auto</button>
+              <button type="button" id="btnInteractive" class="mode-btn">Interactive</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="canvasWrap" title="Move pointer or tap to set target coordinate">
+            <canvas id="trackingCanvas"></canvas>
+          </div>
+
+          <div class="figure-readout" aria-live="off">
+            <div class="readout-item">
+              <span class="readout-label"><i>x</i><sub>desired</sub> (target)</span>
+              <span class="readout-value" id="readoutTarget">(+0.00, +0.00)</span>
+            </div>
+            <div class="readout-item">
+              <span class="readout-label"><i>x</i><sub>actual</sub> (agent)</span>
+              <span class="readout-value" id="readoutActual">(+0.00, +0.00)</span>
+            </div>
+            <div class="readout-item">
+              <span class="readout-label"><span class="math-ex">&epsilon;<sub>x</sub></span> = <i>x</i><sub>desired</sub> &minus; <i>x</i><sub>actual</sub></span>
+              <span class="readout-value highlight">&Vert;<span class="math-ex">&epsilon;<sub>x</sub></span>&Vert; = <span id="readoutErrorVal">0.000</span></span>
+            </div>
+          </div>
+        </div>
+
+        <figcaption class="figure-caption">
+          Real-time critically damped feedback controller. Move your pointer or tap anywhere in the coordinate plane to set a target state <i>x</i><sub>desired</sub> and observe tracking error <span class="math-ex">&epsilon;<sub>x</sub></span> converge toward zero.
+        </figcaption>
+      </figure>
     </section>
 
     <!-- =======================================================================
-         SECTION 03 — FOCUS AREAS, FIG. 03 SYSTEMS TRIPTYCH & MOZILLA CARD
+         SECTION 03 — FOCUS AREAS, FIG. 04 FOCUS AREAS IN ACTION & MOZILLA CARD
          ======================================================================= -->
     <section id="research" class="editorial-section">
       <div class="section-header">
@@ -1406,67 +1529,64 @@
         </article>
       </div>
 
-      <!-- FIG. 03 — Embodied & Agentic Systems Interactive Triptych -->
-      <figure class="figure-block systems-figure">
+      <!-- FIG. 04 — Focus Areas in Action (3-Panel Interactive Triptych) -->
+      <figure class="figure-block focus-figure">
         <div class="figure-frame">
           <div class="figure-header">
-            <span class="figure-title">FIG. 03 &mdash; EMBODIED &amp; AGENTIC SYSTEMS (<span class="math-ex">&epsilon;<sub>x</sub></span>)</span>
-            <div class="mode-switch" role="group" aria-label="System view selector">
-              <button type="button" class="mode-btn sys-tab active" data-view="all">All</button>
-              <button type="button" class="mode-btn sys-tab" data-view="mobile">Mobile Robot</button>
-              <button type="button" class="mode-btn sys-tab" data-view="arm">6-DoF Arm</button>
-              <button type="button" class="mode-btn sys-tab" data-view="agent">Voice Agent</button>
+            <span class="figure-title">FIG. 04 &mdash; FOCUS AREAS IN ACTION (<span class="math-ex">&epsilon;<sub>x</sub></span>)</span>
+            <div class="mode-switch" role="group" aria-label="Focus areas playback control">
+              <button type="button" id="fig4PlayPause" class="mode-btn active" aria-pressed="true">Pause</button>
             </div>
           </div>
 
-          <div class="systems-grid" id="systemsGrid" data-view="all">
-            <!-- Panel 1: Mobile Robot (Rectilinear -> Circular Tracking) -->
-            <div class="system-panel" data-panel="mobile" id="mobilePanel" title="Click to inspect Mobile Robot">
-              <canvas id="mobileCanvas"></canvas>
-              <span class="panel-tag">01 &middot; MOBILE ROBOT</span>
-              <span class="panel-status" id="mobilePhasePill">RECTILINEAR</span>
-              <span class="panel-subreadout">&Vert;<span class="math-ex">&epsilon;<sub>x</sub></span>&Vert; = <span id="mobileErrInline">0.000</span></span>
+          <div class="triptych-grid" id="fig4Grid">
+            <!-- Panel 1: 01 · Embodied Perception -->
+            <div class="triptych-panel" id="percepPanel" title="Click or tap to add/shift a target obstacle">
+              <canvas id="percepCanvas"></canvas>
+              <span class="panel-tag">01 &middot; Embodied Perception</span>
+              <span class="panel-status" id="percepStatus">LOCKED</span>
+              <span class="panel-subreadout">Fusion: RGB+Depth &middot; 11.8 ms &middot; 4.2 W</span>
             </div>
 
-            <!-- Panel 2: 6-DoF Articulated Robotic Arm -->
-            <div class="system-panel" data-panel="arm" id="armPanel" title="Click or move pointer to steer 6-DoF target">
-              <canvas id="armCanvas"></canvas>
-              <span class="panel-tag">02 &middot; 6-DOF ARM</span>
-              <span class="panel-status" id="armModePill">6-DOF</span>
-              <span class="panel-subreadout" id="armPoseInline">(0.0, 0.0, 0.0)</span>
+            <!-- Panel 2: 02 · Sim-to-Real Transfer -->
+            <div class="triptych-panel" id="simRealPanel" title="Click or tap to inject a physical disturbance impulse">
+              <canvas id="simRealCanvas"></canvas>
+              <span class="panel-tag">02 &middot; Sim-to-Real Transfer</span>
+              <span class="panel-status" id="simRealStatus">BOUNDED</span>
+              <span class="panel-subreadout"><i>&delta;</i><sub>sim&rarr;real</sub> &rarr; <span id="simRealErrInline">0.012</span></span>
             </div>
 
-            <!-- Panel 3: Voice-to-Action AI Agent -->
-            <div class="system-panel" data-panel="agent" id="agentPanel" title="Click or tap to trigger a new voice-to-action pulse">
-              <canvas id="agentCanvas"></canvas>
-              <span class="panel-tag">03 &middot; VOICE AGENT</span>
-              <span class="panel-status" id="agentStagePill">LISTENING</span>
-              <span class="panel-subreadout">Acoustic &rarr; <span class="math-ex">&epsilon;<sub>x</sub></span> &rarr; Visual</span>
+            <!-- Panel 3: 03 · Physical Agentic Loop -->
+            <div class="triptych-panel" id="loopPanel" title="Click or tap to pulse the reasoning-to-action cycle">
+              <canvas id="loopCanvas"></canvas>
+              <span class="panel-tag">03 &middot; Physical Agentic Loop</span>
+              <span class="panel-status" id="loopStagePill">SENSE</span>
+              <span class="panel-subreadout" id="loopSubReadout">Sense &rarr; Reason &rarr; Actuate &rarr; Verify</span>
             </div>
           </div>
 
           <div class="figure-readout" aria-live="off">
             <div class="readout-item">
-              <span class="readout-label">Mobile Robot</span>
-              <span class="readout-value" id="sysReadoutMobile">Rectilinear &middot; &Vert;<span class="math-ex">&epsilon;<sub>x</sub></span>&Vert; = <span id="sysMobileErr">0.000</span></span>
+              <span class="readout-label">01 &middot; Edge Perception</span>
+              <span class="readout-value" id="fig4Readout1">RGB+Depth &middot; 3 Targets &middot; 4.2 W</span>
             </div>
             <div class="readout-item">
-              <span class="readout-label">6-DoF Arm (<i>x,y,z</i> &middot; <i>&phi;,&theta;,&psi;</i>)</span>
-              <span class="readout-value" id="sysReadoutArm">(+0.0, +0.0, +0.0) &middot; (0&deg;, 0&deg;, 0&deg;)</span>
+              <span class="readout-label">02 &middot; Sim-to-Real Residual</span>
+              <span class="readout-value" id="fig4Readout2"><i>&delta;</i><sub>sim&rarr;real</sub> = 0.012 (within &plusmn;<span class="math-ex">&epsilon;<sub>x</sub></span>)</span>
             </div>
             <div class="readout-item">
-              <span class="readout-label">AI Agent Pipeline</span>
-              <span class="readout-value highlight" id="sysReadoutAgent">Acoustic &rarr; &epsilon;<sub>x</sub> &rarr; Visual Action</span>
+              <span class="readout-label">03 &middot; Agentic Cycle</span>
+              <span class="readout-value highlight" id="fig4Readout3">Stage: Sense &middot; Contact Safe</span>
             </div>
           </div>
         </div>
 
         <figcaption class="figure-caption">
-          FIG. 03 illustrates EpsilX&rsquo;s three core system archetypes: a small-scale mobile robot transitioning from rectilinear to circular closed-loop tracking, an articulated manipulator operating in 6-DoF workspace, and an interactive voice-to-action AI agent translating human speech into visualized real-time intent.
+          FIG. 04 &mdash; Direct visual mapping to our three Focus Areas: (01) compact RGB+Depth edge perception locking onto workspace targets (tap to shift obstacle), (02) real hardware tracking a simulated policy inside a &plusmn;<span class="math-ex">&epsilon;<sub>x</sub></span> safety envelope (tap to inject disturbance), and (03) a closed-loop physical agentic cycle grounded in contact constraints (tap to pulse).
         </figcaption>
       </figure>
 
-      <!-- Mozilla Foundation Fellowships Card (Preserved Untouched) -->
+      <!-- Mozilla Foundation Fellowships Card (Preserved Verbatim) -->
       <aside class="initiative-card" aria-label="Selected Initiative">
         <div class="initiative-meta">
           <span class="initiative-eyebrow">MOZILLA FOUNDATION FELLOWSHIPS &middot; SUBMISSION</span>
@@ -1502,27 +1622,28 @@
       </div>
 
       <div class="roles-list">
-        <article class="role-card">
-          <div class="role-header">
+        <article class="career-card">
+          <div class="career-header">
             <h3>Founding Engineer</h3>
-            <span class="role-badge">Hiring &middot; 1 Role</span>
+            <span class="role-badge">Upcoming &middot; 1 Role</span>
           </div>
           <p>
             Core robotics, embedded physical AI, and real-time edge control systems. Own architecture
-            from simulation and low-level hardware integration to field-ready deployment.
+            from simulation and low-level hardware integration to field-ready deployment. Reach out
+            early to express interest as we prepare to open this role.
           </p>
           <div class="role-footer">
             <a
-              href="mailto:gtfrans2re@fedoraproject.org?subject=Founding%20Engineer%20%E2%80%94%20EpsilX"
+              href="mailto:gtfrans2re@fedoraproject.org?subject=EpsilX%20%E2%80%94%20Founding%20Engineer%20Interest"
               class="role-action"
             >
-              Email Founder &rarr;
+              Express Interest &rarr;
             </a>
           </div>
         </article>
 
-        <article class="role-card">
-          <div class="role-header">
+        <article class="career-card">
+          <div class="career-header">
             <h3>Research &amp; Engineering Interns</h3>
             <span class="role-badge">Upcoming &middot; 2 Roles</span>
           </div>
@@ -1532,7 +1653,7 @@
           </p>
           <div class="role-footer">
             <a
-              href="mailto:gtfrans2re@fedoraproject.org?subject=Research%20%26%20Engineering%20Intern%20%E2%80%94%20EpsilX"
+              href="mailto:gtfrans2re@fedoraproject.org?subject=EpsilX%20%E2%80%94%20Research%20%26%20Engineering%20Internship%20Interest"
               class="role-action"
             >
               Express Interest &rarr;
@@ -1603,7 +1724,7 @@
   </footer>
 
   <!-- =========================================================================
-       INTERACTIVE SCRIPTS (5 ISOLATED MODULES WITH TRY/CATCH GUARDS)
+       INTERACTIVE SCRIPTS (6 ISOLATED MODULES WITH TRY/CATCH GUARDS)
        ========================================================================= -->
   <script>
     /* -------------------------------------------------------------------------
@@ -1651,7 +1772,7 @@
           applyTheme(current === "dark" ? "light" : "dark");
         });
       })();
-    } catch (err) {}
+    } catch (e) {}
 
     /* -------------------------------------------------------------------------
        MODULE 2: CLICK-TO-COPY EMAIL (execCommand + clipboard fallback)
@@ -1685,7 +1806,7 @@
             textarea.select();
             copied = document.execCommand("copy");
             document.body.removeChild(textarea);
-          } catch (e) {
+          } catch (err) {
             copied = false;
           }
 
@@ -1696,260 +1817,641 @@
           }
         });
       })();
-    } catch (err) {}
+    } catch (e) {}
 
     /* -------------------------------------------------------------------------
-       MODULE 3: FIG. 01 CLOSED-LOOP TRACKING CANVAS (PD CONTROLLER)
+       MODULE 3: FIG. 01 — EMBODIED & AGENTIC SYSTEMS TRIPTYCH (HERO)
+       (1. Mobile Robot, 2. 6-DoF Robotic Arm, 3. Voice-to-Action AI Agent)
        ------------------------------------------------------------------------- */
     try {
       (function () {
         "use strict";
         const root = document.documentElement;
-        const canvas = document.getElementById("trackingCanvas");
-        const wrap = document.getElementById("canvasWrap");
-        if (!canvas || !wrap) return;
+        const grid = document.getElementById("fig1Grid");
+        const playPauseBtn = document.getElementById("fig1PlayPause");
 
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
+        const mobilePanel = document.getElementById("mobilePanel");
+        const armPanel = document.getElementById("armPanel");
+        const agentPanel = document.getElementById("agentPanel");
 
-        const btnAuto = document.getElementById("btnAuto");
-        const btnInteractive = document.getElementById("btnInteractive");
-        const readoutTarget = document.getElementById("readoutTarget");
-        const readoutActual = document.getElementById("readoutActual");
-        const readoutErrorVal = document.getElementById("readoutErrorVal");
+        const mobileCanvas = document.getElementById("mobileCanvas");
+        const armCanvas = document.getElementById("armCanvas");
+        const agentCanvas = document.getElementById("agentCanvas");
 
-        let width = 640;
-        let height = 240;
-        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (!grid || !mobileCanvas || !armCanvas || !agentCanvas) return;
 
-        const target = { x: 0.35, y: 0.18 };
-        const agent = { x: -0.45, y: -0.25, vx: 0, vy: 0 };
-        const trail = [];
-        const MAX_TRAIL = 48;
+        const mCtx = mobileCanvas.getContext("2d");
+        const aCtx = armCanvas.getContext("2d");
+        const vCtx = agentCanvas.getContext("2d");
+        if (!mCtx || !aCtx || !vCtx) return;
 
-        let mode = "auto";
-        let autoTime = 0;
-        let lastTime = performance.now();
+        const mobilePhasePill = document.getElementById("mobilePhasePill");
+        const mobileErrInline = document.getElementById("mobileErrInline");
+        const sysReadoutMobile = document.getElementById("sysReadoutMobile");
+        const armPoseInline = document.getElementById("armPoseInline");
+        const sysReadoutArm = document.getElementById("sysReadoutArm");
+        const agentStagePill = document.getElementById("agentStagePill");
+        const sysReadoutAgent = document.getElementById("sysReadoutAgent");
 
-        function setMode(nextMode) {
-          mode = nextMode;
-          if (btnAuto) btnAuto.classList.toggle("active", mode === "auto");
-          if (btnInteractive) btnInteractive.classList.toggle("active", mode === "interactive");
-        }
-
-        if (btnAuto) {
-          btnAuto.addEventListener("click", function () {
-            setMode("auto");
+        let running = true;
+        if (playPauseBtn) {
+          playPauseBtn.addEventListener("click", function () {
+            running = !running;
+            playPauseBtn.textContent = running ? "Pause" : "Play";
+            playPauseBtn.classList.toggle("active", running);
+            playPauseBtn.setAttribute("aria-pressed", String(running));
           });
         }
 
-        if (btnInteractive) {
-          btnInteractive.addEventListener("click", function () {
-            setMode("interactive");
-          });
-        }
+        const sizes = {
+          mobile: { w: 240, h: 225 },
+          arm: { w: 240, h: 225 },
+          agent: { w: 240, h: 225 }
+        };
 
-        function resizeCanvas() {
-          const rect = wrap.getBoundingClientRect();
-          width = rect.width > 0 ? rect.width : (wrap.clientWidth || 640);
-          height = rect.height > 0 ? rect.height : (wrap.clientHeight || 240);
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          canvas.width = Math.max(1, Math.floor(width * dpr));
-          canvas.height = Math.max(1, Math.floor(height * dpr));
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-
-        function toCanvasX(nx) {
-          return width * 0.5 + nx * (width * 0.42);
-        }
-
-        function toCanvasY(ny) {
-          return height * 0.5 - ny * (height * 0.38);
-        }
-
-        function fromClientCoords(clientX, clientY) {
-          const rect = canvas.getBoundingClientRect();
-          const px = clientX - rect.left;
-          const py = clientY - rect.top;
-          const nx = Math.max(-1, Math.min(1, (px - width * 0.5) / (width * 0.42)));
-          const ny = Math.max(-1, Math.min(1, (height * 0.5 - py) / (height * 0.38)));
-          return { x: nx, y: ny };
-        }
-
-        function handlePointer(clientX, clientY) {
-          setMode("interactive");
-          const pos = fromClientCoords(clientX, clientY);
-          target.x = pos.x;
-          target.y = pos.y;
-        }
-
-        canvas.addEventListener("pointermove", function (e) {
-          if (mode === "interactive" || e.buttons > 0) {
-            handlePointer(e.clientX, e.clientY);
-          }
-        });
-
-        canvas.addEventListener("pointerdown", function (e) {
-          handlePointer(e.clientX, e.clientY);
-        });
-
-        function formatSigned(val) {
-          const fixed = Math.abs(val) < 0.005 ? "0.00" : Math.abs(val).toFixed(2);
-          return (val < -0.005 ? "-" : "+") + fixed;
-        }
-
-        function getThemeColors() {
-          const styles = getComputedStyle(root);
+        function getColors() {
+          const s = getComputedStyle(root);
           return {
-            bg: styles.getPropertyValue("--canvas-bg").trim() || "#F6F5F0",
-            grid: styles.getPropertyValue("--canvas-grid").trim() || "rgba(20, 20, 19, 0.06)",
-            axis: styles.getPropertyValue("--canvas-axis").trim() || "rgba(20, 20, 19, 0.16)",
-            trail: styles.getPropertyValue("--canvas-trail").trim() || "rgba(18, 78, 216, 0.28)",
-            target: styles.getPropertyValue("--canvas-target").trim() || "#124ED8",
-            agent: styles.getPropertyValue("--canvas-agent").trim() || "#141413",
-            error: styles.getPropertyValue("--canvas-error").trim() || "rgba(18, 78, 216, 0.55)"
+            bg: s.getPropertyValue("--canvas-bg").trim() || "#F6F5F0",
+            surface: s.getPropertyValue("--bg").trim() || "#FAF9F6",
+            grid: s.getPropertyValue("--canvas-grid").trim() || "rgba(20, 20, 19, 0.06)",
+            axis: s.getPropertyValue("--canvas-axis").trim() || "rgba(20, 20, 19, 0.16)",
+            trail: s.getPropertyValue("--canvas-trail").trim() || "rgba(18, 78, 216, 0.28)",
+            target: s.getPropertyValue("--canvas-target").trim() || "#124ED8",
+            agent: s.getPropertyValue("--canvas-agent").trim() || "#141413",
+            error: s.getPropertyValue("--canvas-error").trim() || "rgba(18, 78, 216, 0.55)",
+            text: s.getPropertyValue("--text-primary").trim() || "#141413",
+            muted: s.getPropertyValue("--text-secondary").trim() || "#63635E",
+            sec: s.getPropertyValue("--canvas-secondary").trim() || "#0891B2",
+            ter: s.getPropertyValue("--canvas-tertiary").trim() || "#059669"
           };
         }
 
-        function draw(ex, ey) {
-          const c = getThemeColors();
-          ctx.clearRect(0, 0, width, height);
+        function sizeOne(canvas, panel, key) {
+          const rect = panel.getBoundingClientRect();
+          const w = rect.width > 0 ? rect.width : (panel.clientWidth || 240);
+          const h = rect.height > 0 ? rect.height : (panel.clientHeight || 225);
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          sizes[key].w = w;
+          sizes[key].h = h;
+          canvas.width = Math.max(1, Math.floor(w * dpr));
+          canvas.height = Math.max(1, Math.floor(h * dpr));
+          canvas.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
 
-          ctx.fillStyle = c.bg;
-          ctx.fillRect(0, 0, width, height);
+        function resizeAll() {
+          sizeOne(mobileCanvas, mobilePanel, "mobile");
+          sizeOne(armCanvas, armPanel, "arm");
+          sizeOne(agentCanvas, agentPanel, "agent");
+        }
 
-          ctx.strokeStyle = c.grid;
-          ctx.lineWidth = 1;
-          const stepX = width / 12;
-          const stepY = height / 6;
+        /* --- Panel 1: Mobile Robot (Rectilinear -> Circular) --- */
+        const mob = { t: 0, x: -0.78, y: 0.44, vx: 0, vy: 0, heading: 0, trail: [] };
+        const MOB_MAX_TRAIL = 64;
 
-          ctx.beginPath();
-          for (let x = stepX; x < width; x += stepX) {
-            ctx.moveTo(x, 0);
-            ctx.lineTo(x, height);
+        function getMobileRef(u) {
+          const split = 0.34;
+          const cx = 0.24, cy = 0.04, r = 0.40;
+          if (u < split) {
+            const p = u / split;
+            return { x: -0.78 + p * (cx - -0.78), y: cy + r, phase: "RECTILINEAR" };
           }
-          for (let y = stepY; y < height; y += stepY) {
-            ctx.moveTo(0, y);
-            ctx.lineTo(width, y);
-          }
-          ctx.stroke();
+          const p = (u - split) / (1 - split);
+          const angle = Math.PI * 0.5 - p * Math.PI * 2;
+          return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle), phase: "CIRCULAR" };
+        }
 
-          ctx.strokeStyle = c.axis;
-          ctx.beginPath();
-          ctx.moveTo(0, height * 0.5);
-          ctx.lineTo(width, height * 0.5);
-          ctx.moveTo(width * 0.5, 0);
-          ctx.lineTo(width * 0.5, height);
-          ctx.stroke();
+        function drawMobile(dt, c) {
+          const w = sizes.mobile.w, h = sizes.mobile.h;
+          if (w <= 0 || h <= 0) return;
 
-          const tx = toCanvasX(target.x);
-          const ty = toCanvasY(target.y);
-          const ax = toCanvasX(agent.x);
-          const ay = toCanvasY(agent.y);
-
-          if (trail.length > 1) {
-            ctx.beginPath();
-            for (let i = 0; i < trail.length; i++) {
-              const px = toCanvasX(trail[i].x);
-              const py = toCanvasY(trail[i].y);
-              if (i === 0) ctx.moveTo(px, py);
-              else ctx.lineTo(px, py);
+          if (dt > 0) {
+            mob.t = (mob.t + dt * 0.125) % 1;
+            const ref = getMobileRef(mob.t);
+            if (mob.t < 0.015 && mob.trail.length > 10) {
+              mob.x = ref.x; mob.y = ref.y; mob.vx = 0; mob.vy = 0; mob.trail.length = 0;
             }
-            ctx.strokeStyle = c.trail;
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
+            const ex = ref.x - mob.x;
+            const ey = ref.y - mob.y;
+            const kp = 28.0, kd = 2.0 * Math.sqrt(kp);
+            mob.vx += (kp * ex - kd * mob.vx) * dt;
+            mob.vy += (kp * ey - kd * mob.vy) * dt;
+            mob.x += mob.vx * dt;
+            mob.y += mob.vy * dt;
+            if (Math.hypot(mob.vx, mob.vy) > 0.02) {
+              mob.heading = Math.atan2(-mob.vy, mob.vx);
+            }
+            mob.trail.push({ x: mob.x, y: mob.y });
+            if (mob.trail.length > MOB_MAX_TRAIL) mob.trail.shift();
           }
 
-          ctx.save();
-          ctx.setLineDash([4, 4]);
-          ctx.strokeStyle = c.error;
-          ctx.lineWidth = 1.25;
-          ctx.beginPath();
-          ctx.moveTo(ax, ay);
-          ctx.lineTo(tx, ty);
-          ctx.stroke();
-          ctx.restore();
+          const ref = getMobileRef(mob.t);
+          const ex = ref.x - mob.x, ey = ref.y - mob.y;
+          const scale = Math.min(w * 0.44, h * 0.40);
+          const ox = w * 0.50, oy = h * 0.54;
+          const px = function (nx) { return ox + nx * scale; };
+          const py = function (ny) { return oy - ny * scale; };
 
-          ctx.strokeStyle = c.target;
-          ctx.lineWidth = 1.25;
-          ctx.beginPath();
-          ctx.arc(tx, ty, 7, 0, Math.PI * 2);
-          ctx.stroke();
+          mCtx.clearRect(0, 0, w, h);
+          mCtx.fillStyle = c.bg;
+          mCtx.fillRect(0, 0, w, h);
 
-          ctx.beginPath();
-          ctx.moveTo(tx - 11, ty);
-          ctx.lineTo(tx - 4, ty);
-          ctx.moveTo(tx + 4, ty);
-          ctx.lineTo(tx + 11, ty);
-          ctx.moveTo(tx, ty - 11);
-          ctx.lineTo(tx, ty - 4);
-          ctx.moveTo(tx, ty + 4);
-          ctx.lineTo(tx, ty + 11);
-          ctx.stroke();
+          mCtx.strokeStyle = c.grid;
+          mCtx.lineWidth = 1;
+          const gStep = Math.max(22, Math.min(w, h) / 7);
+          mCtx.beginPath();
+          for (let gx = gStep; gx < w; gx += gStep) { mCtx.moveTo(gx, 0); mCtx.lineTo(gx, h); }
+          for (let gy = gStep; gy < h; gy += gStep) { mCtx.moveTo(0, gy); mCtx.lineTo(w, gy); }
+          mCtx.stroke();
 
-          ctx.fillStyle = c.agent;
-          ctx.beginPath();
-          ctx.arc(ax, ay, 4.5, 0, Math.PI * 2);
-          ctx.fill();
+          mCtx.save();
+          mCtx.setLineDash([4, 4]);
+          mCtx.strokeStyle = c.axis;
+          mCtx.lineWidth = 1.25;
+          mCtx.beginPath();
+          mCtx.moveTo(px(-0.78), py(0.44));
+          mCtx.lineTo(px(0.24), py(0.44));
+          mCtx.stroke();
+          mCtx.beginPath();
+          mCtx.arc(px(0.24), py(0.04), 0.40 * scale, 0, Math.PI * 2);
+          mCtx.stroke();
+          mCtx.restore();
 
-          const errNorm = Math.hypot(ex, ey);
-          if (readoutTarget) {
-            readoutTarget.textContent = "(" + formatSigned(target.x) + ", " + formatSigned(target.y) + ")";
+          if (mob.trail.length > 1) {
+            mCtx.beginPath();
+            for (let i = 0; i < mob.trail.length; i++) {
+              const tx = px(mob.trail[i].x), ty = py(mob.trail[i].y);
+              if (i === 0) mCtx.moveTo(tx, ty); else mCtx.lineTo(tx, ty);
+            }
+            mCtx.strokeStyle = c.trail;
+            mCtx.lineWidth = 1.6;
+            mCtx.stroke();
           }
-          if (readoutActual) {
-            readoutActual.textContent = "(" + formatSigned(agent.x) + ", " + formatSigned(agent.y) + ")";
+
+          const rx = px(mob.x), ry = py(mob.y);
+          const tx = px(ref.x), ty = py(ref.y);
+
+          mCtx.save();
+          mCtx.setLineDash([3, 3]);
+          mCtx.strokeStyle = c.error;
+          mCtx.lineWidth = 1.2;
+          mCtx.beginPath();
+          mCtx.moveTo(rx, ry);
+          mCtx.lineTo(tx, ty);
+          mCtx.stroke();
+          mCtx.restore();
+
+          mCtx.strokeStyle = c.target;
+          mCtx.lineWidth = 1.2;
+          mCtx.beginPath();
+          mCtx.arc(tx, ty, 5.5, 0, Math.PI * 2);
+          mCtx.stroke();
+          mCtx.beginPath();
+          mCtx.moveTo(tx - 8.5, ty); mCtx.lineTo(tx - 3, ty);
+          mCtx.moveTo(tx + 3, ty); mCtx.lineTo(tx + 8.5, ty);
+          mCtx.moveTo(tx, ty - 8.5); mCtx.lineTo(tx, ty - 3);
+          mCtx.moveTo(tx, ty + 3); mCtx.lineTo(tx, ty + 8.5);
+          mCtx.stroke();
+
+          mCtx.save();
+          mCtx.translate(rx, ry);
+          mCtx.rotate(mob.heading);
+          mCtx.fillStyle = c.agent;
+          mCtx.fillRect(-9, -9.5, 6.5, 2.6);
+          mCtx.fillRect(2.5, -9.5, 6.5, 2.6);
+          mCtx.fillRect(-9, 6.9, 6.5, 2.6);
+          mCtx.fillRect(2.5, 6.9, 6.5, 2.6);
+
+          mCtx.fillStyle = c.surface;
+          mCtx.strokeStyle = c.agent;
+          mCtx.lineWidth = 1.35;
+          mCtx.beginPath();
+          if (mCtx.roundRect) {
+            mCtx.roundRect(-11, -7.2, 22, 14.4, 3);
+          } else {
+            mCtx.rect(-11, -7.2, 22, 14.4);
           }
-          if (readoutErrorVal) {
-            readoutErrorVal.textContent = errNorm.toFixed(3);
+          mCtx.fill();
+          mCtx.stroke();
+
+          mCtx.strokeStyle = c.target;
+          mCtx.lineWidth = 1.1;
+          mCtx.beginPath();
+          mCtx.arc(1, 0, 4.2, 0, Math.PI * 2);
+          mCtx.stroke();
+
+          mCtx.fillStyle = c.target;
+          mCtx.beginPath();
+          mCtx.moveTo(11.5, 0); mCtx.lineTo(7.5, -2.5); mCtx.lineTo(7.5, 2.5);
+          mCtx.closePath();
+          mCtx.fill();
+          mCtx.restore();
+
+          const errVal = Math.hypot(ex, ey).toFixed(3);
+          if (mobilePhasePill) mobilePhasePill.textContent = ref.phase;
+          if (mobileErrInline) mobileErrInline.textContent = errVal;
+          if (sysReadoutMobile) {
+            const labelPhase = ref.phase === "RECTILINEAR" ? "Rectilinear" : "Circular";
+            sysReadoutMobile.innerHTML = labelPhase + ' &middot; &Vert;<span class="math-ex">&epsilon;<sub>x</sub></span>&Vert; = ' + errVal;
           }
         }
 
-        function step(now) {
-          const dt = Math.min((now - lastTime) / 1000, 0.05);
-          lastTime = now;
+        /* --- Panel 2: 6-DoF Articulated Robotic Arm --- */
+        const arm = {
+          t: 0,
+          interactive: false,
+          userTarget: { x: 0.35, y: 0.25, z: 0.36 },
+          ee: { x: 0.35, y: 0.25, z: 0.36, vx: 0, vy: 0, vz: 0 },
+          trail: []
+        };
+        const ARM_MAX_TRAIL = 36;
 
-          if (mode === "auto") {
-            autoTime += dt * 0.42;
-            target.x = 0.68 * Math.sin(autoTime) * Math.cos(autoTime * 0.45);
-            target.y = 0.58 * Math.sin(autoTime * 0.72 + 0.6);
-          }
-
-          const ex = target.x - agent.x;
-          const ey = target.y - agent.y;
-          const kp = 26.0;
-          const kd = 2.0 * Math.sqrt(kp);
-
-          const ax = kp * ex - kd * agent.vx;
-          const ay = kp * ey - kd * agent.vy;
-
-          agent.vx += ax * dt;
-          agent.vy += ay * dt;
-          agent.x += agent.vx * dt;
-          agent.y += agent.vy * dt;
-
-          trail.push({ x: agent.x, y: agent.y });
-          if (trail.length > MAX_TRAIL) {
-            trail.shift();
-          }
-
-          draw(ex, ey);
-          requestAnimationFrame(step);
+        function steerArm(clientX, clientY) {
+          const rect = armCanvas.getBoundingClientRect();
+          const nx = ((clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 1.4;
+          const ny = (0.55 - (clientY - rect.top) / Math.max(1, rect.height)) * 1.2;
+          arm.interactive = true;
+          arm.userTarget.x = Math.max(-0.55, Math.min(0.62, nx));
+          arm.userTarget.y = Math.max(-0.45, Math.min(0.45, nx * 0.55));
+          arm.userTarget.z = Math.max(0.08, Math.min(0.72, 0.36 + ny * 0.5));
         }
 
-        resizeCanvas();
-        requestAnimationFrame(step);
-        window.addEventListener("resize", resizeCanvas);
-        document.addEventListener("DOMContentLoaded", resizeCanvas);
-        window.addEventListener("load", resizeCanvas);
+        armCanvas.addEventListener("pointermove", function (e) { steerArm(e.clientX, e.clientY); });
+        armCanvas.addEventListener("pointerdown", function (e) { steerArm(e.clientX, e.clientY); });
+        armCanvas.addEventListener("pointerleave", function () { arm.interactive = false; });
+
+        function project3D(x, y, z, cx, cy, scale) {
+          return {
+            x: cx + (x - y * 0.72) * scale,
+            y: cy + ((x * 0.32 + y * 0.36) - z * 0.92) * scale
+          };
+        }
+
+        function drawArm(dt, c) {
+          const w = sizes.arm.w, h = sizes.arm.h;
+          if (w <= 0 || h <= 0) return;
+
+          if (dt > 0) arm.t += dt * 0.85;
+
+          const ref = arm.interactive
+            ? arm.userTarget
+            : {
+                x: 0.42 * Math.cos(arm.t * 0.75) + 0.14,
+                y: 0.36 * Math.sin(arm.t * 0.95),
+                z: 0.42 + 0.20 * Math.sin(arm.t * 1.35)
+              };
+
+          if (dt > 0) {
+            const kp = 22.0, kd = 2.0 * Math.sqrt(kp);
+            arm.ee.vx += (kp * (ref.x - arm.ee.x) - kd * arm.ee.vx) * dt;
+            arm.ee.vy += (kp * (ref.y - arm.ee.y) - kd * arm.ee.vy) * dt;
+            arm.ee.vz += (kp * (ref.z - arm.ee.z) - kd * arm.ee.vz) * dt;
+            arm.ee.x += arm.ee.vx * dt;
+            arm.ee.y += arm.ee.vy * dt;
+            arm.ee.z += arm.ee.vz * dt;
+            arm.trail.push({ x: arm.ee.x, y: arm.ee.y, z: arm.ee.z });
+            if (arm.trail.length > ARM_MAX_TRAIL) arm.trail.shift();
+          }
+
+          const scale = Math.min(w, h) * 0.60;
+          const cx = w * 0.46, cy = h * 0.70;
+          const proj = function (x, y, z) { return project3D(x, y, z, cx, cy, scale); };
+
+          aCtx.clearRect(0, 0, w, h);
+          aCtx.fillStyle = c.bg;
+          aCtx.fillRect(0, 0, w, h);
+
+          aCtx.strokeStyle = c.grid;
+          aCtx.lineWidth = 1;
+          for (let g = -0.6; g <= 0.61; g += 0.3) {
+            const p1 = proj(g, -0.6, 0), p2 = proj(g, 0.6, 0);
+            aCtx.beginPath(); aCtx.moveTo(p1.x, p1.y); aCtx.lineTo(p2.x, p2.y); aCtx.stroke();
+            const q1 = proj(-0.6, g, 0), q2 = proj(0.6, g, 0);
+            aCtx.beginPath(); aCtx.moveTo(q1.x, q1.y); aCtx.lineTo(q2.x, q2.y); aCtx.stroke();
+          }
+
+          const orig = proj(0, 0, 0);
+          const axX = proj(0.72, 0, 0), axY = proj(0, 0.72, 0), axZ = proj(0, 0, 0.78);
+          aCtx.strokeStyle = c.axis;
+          aCtx.lineWidth = 1;
+          [axX, axY, axZ].forEach(function (end) {
+            aCtx.beginPath(); aCtx.moveTo(orig.x, orig.y); aCtx.lineTo(end.x, end.y); aCtx.stroke();
+          });
+
+          aCtx.fillStyle = c.muted;
+          aCtx.font = "italic 10px 'STIX Two Text', Georgia, serif";
+          aCtx.fillText("x", axX.x + 3, axX.y + 3);
+          aCtx.fillText("y", axY.x - 10, axY.y + 4);
+          aCtx.fillText("z", axZ.x + 3, axZ.y - 2);
+
+          if (arm.trail.length > 1) {
+            aCtx.beginPath();
+            for (let i = 0; i < arm.trail.length; i++) {
+              const tp = proj(arm.trail[i].x, arm.trail[i].y, arm.trail[i].z);
+              if (i === 0) aCtx.moveTo(tp.x, tp.y); else aCtx.lineTo(tp.x, tp.y);
+            }
+            aCtx.strokeStyle = c.trail;
+            aCtx.lineWidth = 1.4;
+            aCtx.stroke();
+          }
+
+          const baseZ = 0.14;
+          const yaw = Math.atan2(arm.ee.y, arm.ee.x);
+          const rHoriz = Math.hypot(arm.ee.x, arm.ee.y);
+          const dz = arm.ee.z - baseZ;
+          const L1 = 0.44, L2 = 0.40;
+          const dist = Math.min(L1 + L2 - 0.02, Math.max(0.12, Math.hypot(rHoriz, dz)));
+          const cosA = Math.max(-1, Math.min(1, (L1 * L1 + dist * dist - L2 * L2) / (2 * L1 * dist)));
+          const elev = Math.atan2(dz, rHoriz) + Math.acos(cosA);
+
+          const elbowR = L1 * Math.cos(elev);
+          const elbow = { x: elbowR * Math.cos(yaw), y: elbowR * Math.sin(yaw), z: baseZ + L1 * Math.sin(elev) };
+
+          const pBase0 = proj(0, 0, 0);
+          const pShoulder = proj(0, 0, baseZ);
+          const pElbow = proj(elbow.x, elbow.y, elbow.z);
+          const pWrist = proj(arm.ee.x, arm.ee.y, arm.ee.z);
+          const pTarget = proj(ref.x, ref.y, ref.z);
+
+          aCtx.fillStyle = c.surface;
+          aCtx.strokeStyle = c.agent;
+          aCtx.lineWidth = 1.4;
+          aCtx.beginPath();
+          aCtx.ellipse(pBase0.x, pBase0.y, 13, 6, 0, 0, Math.PI * 2);
+          aCtx.fill();
+          aCtx.stroke();
+
+          aCtx.strokeStyle = c.agent;
+          aCtx.lineWidth = 4.2;
+          aCtx.lineCap = "round";
+          aCtx.beginPath();
+          aCtx.moveTo(pBase0.x, pBase0.y - 2);
+          aCtx.lineTo(pShoulder.x, pShoulder.y);
+          aCtx.stroke();
+
+          aCtx.lineWidth = 3.4;
+          aCtx.beginPath();
+          aCtx.moveTo(pShoulder.x, pShoulder.y);
+          aCtx.lineTo(pElbow.x, pElbow.y);
+          aCtx.lineTo(pWrist.x, pWrist.y);
+          aCtx.stroke();
+
+          [pShoulder, pElbow].forEach(function (jp) {
+            aCtx.fillStyle = c.surface;
+            aCtx.strokeStyle = c.agent;
+            aCtx.lineWidth = 1.5;
+            aCtx.beginPath();
+            aCtx.arc(jp.x, jp.y, 4.2, 0, Math.PI * 2);
+            aCtx.fill();
+            aCtx.stroke();
+          });
+
+          const roll = Math.sin(arm.t * 1.1) * 0.7;
+          const pitch = Math.cos(arm.t * 0.85) * 0.55;
+          const rollDeg = Math.round((roll * 180) / Math.PI);
+          const pitchDeg = Math.round((pitch * 180) / Math.PI);
+          const yawDeg = Math.round((yaw * 180) / Math.PI);
+
+          // RGB-inspired 3-axis end-effector triad
+          const tLen = 13;
+          aCtx.lineWidth = 1.35;
+          aCtx.strokeStyle = "#DC2626";
+          aCtx.beginPath();
+          aCtx.moveTo(pWrist.x, pWrist.y);
+          aCtx.lineTo(pWrist.x + Math.cos(roll) * tLen, pWrist.y + Math.sin(roll) * tLen * 0.6);
+          aCtx.stroke();
+
+          aCtx.strokeStyle = c.ter;
+          aCtx.beginPath();
+          aCtx.moveTo(pWrist.x, pWrist.y);
+          aCtx.lineTo(pWrist.x - Math.sin(pitch) * tLen * 0.75, pWrist.y - Math.cos(pitch) * tLen);
+          aCtx.stroke();
+
+          aCtx.strokeStyle = c.target;
+          aCtx.beginPath();
+          aCtx.moveTo(pWrist.x, pWrist.y);
+          aCtx.lineTo(pWrist.x + Math.sin(roll) * tLen * 0.6, pWrist.y - Math.cos(roll) * tLen * 0.7);
+          aCtx.stroke();
+
+          aCtx.strokeStyle = c.agent;
+          aCtx.lineWidth = 1.5;
+          aCtx.beginPath();
+          aCtx.moveTo(pWrist.x - 3, pWrist.y - 3); aCtx.lineTo(pWrist.x + 5, pWrist.y - 6);
+          aCtx.moveTo(pWrist.x - 3, pWrist.y + 3); aCtx.lineTo(pWrist.x + 5, pWrist.y + 6);
+          aCtx.stroke();
+
+          aCtx.fillStyle = c.target;
+          aCtx.beginPath();
+          aCtx.arc(pWrist.x, pWrist.y, 3.2, 0, Math.PI * 2);
+          aCtx.fill();
+
+          aCtx.save();
+          aCtx.setLineDash([3, 3]);
+          aCtx.strokeStyle = c.error;
+          aCtx.lineWidth = 1.15;
+          aCtx.beginPath();
+          aCtx.moveTo(pWrist.x, pWrist.y);
+          aCtx.lineTo(pTarget.x, pTarget.y);
+          aCtx.stroke();
+          aCtx.restore();
+
+          aCtx.strokeStyle = c.target;
+          aCtx.lineWidth = 1.15;
+          aCtx.beginPath();
+          aCtx.arc(pTarget.x, pTarget.y, 4.8, 0, Math.PI * 2);
+          aCtx.stroke();
+
+          const posStr = "(" + arm.ee.x.toFixed(2) + ", " + arm.ee.y.toFixed(2) + ", " + arm.ee.z.toFixed(2) + ")";
+          if (armPoseInline) armPoseInline.textContent = posStr;
+          if (sysReadoutArm) {
+            sysReadoutArm.textContent = posStr + " · (" + rollDeg + "°, " + pitchDeg + "°, " + yawDeg + "°)";
+          }
+        }
+
+        /* --- Panel 3: Voice-to-Action AI Agent --- */
+        const agent = { t: 0, burst: 0.4 };
+        agentPanel.addEventListener("pointerdown", function () { agent.burst = 1.0; });
+
+        function drawAgent(dt, c) {
+          const w = sizes.agent.w, h = sizes.agent.h;
+          if (w <= 0 || h <= 0) return;
+
+          if (dt > 0) {
+            agent.t += dt;
+            agent.burst = Math.max(0.25, agent.burst - dt * 0.55);
+          }
+
+          const cycle = (agent.t * 0.35) % 1;
+          let stage = "LISTENING", activeIdx = 0;
+          if (cycle < 0.25) { stage = "LISTENING"; activeIdx = 0; }
+          else if (cycle < 0.50) { stage = "PARSING"; activeIdx = 1; }
+          else if (cycle < 0.75) { stage = "GROUNDING"; activeIdx = 2; }
+          else { stage = "ACTING"; activeIdx = 3; }
+
+          vCtx.clearRect(0, 0, w, h);
+          vCtx.fillStyle = c.bg;
+          vCtx.fillRect(0, 0, w, h);
+
+          vCtx.strokeStyle = c.grid;
+          vCtx.lineWidth = 1;
+          const gStep = Math.max(22, Math.min(w, h) / 7);
+          vCtx.beginPath();
+          for (let gx = gStep; gx < w; gx += gStep) { vCtx.moveTo(gx, 0); vCtx.lineTo(gx, h); }
+          for (let gy = gStep; gy < h; gy += gStep) { vCtx.moveTo(0, gy); vCtx.lineTo(w, gy); }
+          vCtx.stroke();
+
+          const midY = h * 0.54;
+          const personX = w * 0.14;
+          const coreX = w * 0.48;
+          const outX = w * 0.80;
+
+          // Human speaker profile
+          vCtx.save();
+          vCtx.strokeStyle = c.agent;
+          vCtx.lineWidth = 1.5;
+          vCtx.lineCap = "round";
+          vCtx.beginPath();
+          vCtx.arc(personX, midY - 14, 9.5, 0, Math.PI * 2);
+          vCtx.stroke();
+          vCtx.beginPath();
+          vCtx.arc(personX, midY + 14, 16, Math.PI * 1.15, Math.PI * 1.85);
+          vCtx.stroke();
+
+          vCtx.strokeStyle = c.target;
+          for (let a = 0; a < 3; a++) {
+            const pulse = ((agent.t * 1.4 + a * 0.33) % 1);
+            const r = 13 + pulse * 14;
+            vCtx.globalAlpha = (1 - pulse) * (0.45 + agent.burst * 0.45);
+            vCtx.lineWidth = 1.25;
+            vCtx.beginPath();
+            vCtx.arc(personX + 7, midY - 12, r, -0.45, 0.45);
+            vCtx.stroke();
+          }
+          vCtx.restore();
+
+          // Multi-frequency voice waveform
+          const waveStart = personX + 20, waveEnd = coreX - 24;
+          if (waveEnd > waveStart + 10) {
+            vCtx.save();
+            vCtx.strokeStyle = c.target;
+            vCtx.lineWidth = 1.5;
+            vCtx.beginPath();
+            const samples = 28;
+            for (let i = 0; i <= samples; i++) {
+              const u = i / samples;
+              const x = waveStart + u * (waveEnd - waveStart);
+              const env = Math.sin(u * Math.PI);
+              const amp = (8 + agent.burst * 11) * env;
+              const y = midY + Math.sin(u * 14 - agent.t * 8.5) * amp * 0.65 + Math.sin(u * 23 - agent.t * 12.0) * amp * 0.35;
+              if (i === 0) vCtx.moveTo(x, y); else vCtx.lineTo(x, y);
+            }
+            vCtx.stroke();
+            vCtx.restore();
+          }
+
+          // Central ε_x core
+          const pulseR = 22 + Math.sin(agent.t * 3.2) * 2.2;
+          vCtx.save();
+          vCtx.setLineDash([3, 3]);
+          vCtx.strokeStyle = c.target;
+          vCtx.globalAlpha = 0.55;
+          vCtx.lineWidth = 1.1;
+          vCtx.beginPath();
+          vCtx.arc(coreX, midY, pulseR, 0, Math.PI * 2);
+          vCtx.stroke();
+          vCtx.restore();
+
+          vCtx.fillStyle = c.surface;
+          vCtx.strokeStyle = c.target;
+          vCtx.lineWidth = 1.6;
+          vCtx.beginPath();
+          vCtx.arc(coreX, midY, 18, 0, Math.PI * 2);
+          vCtx.fill();
+          vCtx.stroke();
+
+          vCtx.fillStyle = c.text;
+          vCtx.font = "italic 16px 'STIX Two Text', Georgia, serif";
+          vCtx.textAlign = "center";
+          vCtx.textBaseline = "middle";
+          vCtx.fillText("ε", coreX - 3, midY - 1);
+          vCtx.fillStyle = c.target;
+          vCtx.font = "italic 10px 'STIX Two Text', Georgia, serif";
+          vCtx.fillText("x", coreX + 5.5, midY + 4);
+
+          // Pipeline nodes: Voice -> Parse -> Ground -> Act
+          const nodes = [
+            { label: "Voice", x: outX - 18, y: midY - 34 },
+            { label: "Parse", x: outX + 14, y: midY - 12 },
+            { label: "Ground", x: outX - 14, y: midY + 12 },
+            { label: "Act", x: outX + 14, y: midY + 34 }
+          ];
+
+          vCtx.strokeStyle = c.axis;
+          vCtx.lineWidth = 1.2;
+          vCtx.beginPath();
+          vCtx.moveTo(coreX + 18, midY); vCtx.lineTo(nodes[0].x, nodes[0].y);
+          vCtx.moveTo(coreX + 18, midY); vCtx.lineTo(nodes[2].x, nodes[2].y);
+          vCtx.stroke();
+
+          for (let i = 0; i < nodes.length - 1; i++) {
+            vCtx.strokeStyle = i < activeIdx ? c.target : c.axis;
+            vCtx.lineWidth = i < activeIdx ? 1.5 : 1.1;
+            vCtx.beginPath();
+            vCtx.moveTo(nodes[i].x, nodes[i].y);
+            vCtx.lineTo(nodes[i + 1].x, nodes[i + 1].y);
+            vCtx.stroke();
+          }
+
+          nodes.forEach(function (n, idx) {
+            const isActive = idx === activeIdx;
+            const isDone = idx < activeIdx;
+            vCtx.fillStyle = isActive ? c.target : (isDone ? c.sec : c.surface);
+            vCtx.strokeStyle = isActive || isDone ? c.target : c.muted;
+            vCtx.lineWidth = 1.3;
+            vCtx.beginPath();
+            vCtx.arc(n.x, n.y, isActive ? 4.8 : 3.6, 0, Math.PI * 2);
+            vCtx.fill();
+            vCtx.stroke();
+
+            vCtx.fillStyle = isActive ? c.text : c.muted;
+            vCtx.font = (isActive ? "600 " : "") + "9.5px 'STIX Two Text', Georgia, serif";
+            vCtx.textAlign = "left";
+            vCtx.textBaseline = "middle";
+            vCtx.fillText(n.label, n.x + 7, n.y);
+          });
+
+          if (agentStagePill) agentStagePill.textContent = stage;
+          if (sysReadoutAgent) {
+            const pretty = stage.charAt(0) + stage.slice(1).toLowerCase();
+            sysReadoutAgent.innerHTML = 'Acoustic &rarr; <span class="math-ex">&epsilon;<sub>x</sub></span> &rarr; ' + pretty;
+          }
+        }
+
+        let lastT = performance.now();
+        function animateFig1(now) {
+          const dt = running ? Math.min((now - lastT) / 1000, 0.05) : 0;
+          lastT = now;
+          const c = getColors();
+          drawMobile(dt, c);
+          drawArm(dt, c);
+          drawAgent(dt, c);
+          requestAnimationFrame(animateFig1);
+        }
+
+        resizeAll();
+        requestAnimationFrame(animateFig1);
+        window.addEventListener("resize", resizeAll);
+        document.addEventListener("DOMContentLoaded", resizeAll);
+        window.addEventListener("load", resizeAll);
         if (typeof ResizeObserver !== "undefined") {
-          const ro = new ResizeObserver(resizeCanvas);
-          ro.observe(wrap);
+          const ro = new ResizeObserver(resizeAll);
+          ro.observe(grid);
         }
       })();
-    } catch (err) {}
+    } catch (e) {}
 
     /* -------------------------------------------------------------------------
-       MODULE 4: FIG. 02 INTERACTIVE 4-BUBBLE NEXUS DIAGRAM
+       MODULE 4: FIG. 02 — INTERACTIVE 4-BUBBLE NEXUS DIAGRAM
        ------------------------------------------------------------------------- */
     try {
       (function () {
@@ -2002,60 +2504,258 @@
 
         nexusGroups.forEach(function (group) {
           const node = group.getAttribute("data-node");
-          group.addEventListener("mouseenter", function () {
-            setNexusFocus(node);
-          });
-          group.addEventListener("click", function () {
-            setNexusFocus(node);
-          });
-          group.addEventListener("keydown", function (e) {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
+          group.addEventListener("mouseenter", function () { setNexusFocus(node); });
+          group.addEventListener("click", function () { setNexusFocus(node); });
+          group.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
               setNexusFocus(node);
             }
           });
         });
       })();
-    } catch (err) {}
+    } catch (e) {}
 
     /* -------------------------------------------------------------------------
-       MODULE 5: FIG. 03 EMBODIED & AGENTIC SYSTEMS TRIPTYCH
-       (1. Mobile Robot, 2. 6-DoF Robotic Arm, 3. Voice-to-Action AI Agent)
+       MODULE 5: FIG. 03 — CLOSED-LOOP TRACKING CANVAS (PD CONTROLLER)
        ------------------------------------------------------------------------- */
     try {
       (function () {
         "use strict";
         const root = document.documentElement;
-        const grid = document.getElementById("systemsGrid");
-        const tabs = document.querySelectorAll(".sys-tab");
+        const canvas = document.getElementById("trackingCanvas");
+        const wrap = document.getElementById("canvasWrap");
+        if (!canvas || !wrap) return;
 
-        const mobilePanel = document.getElementById("mobilePanel");
-        const armPanel = document.getElementById("armPanel");
-        const agentPanel = document.getElementById("agentPanel");
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
 
-        const mobileCanvas = document.getElementById("mobileCanvas");
-        const armCanvas = document.getElementById("armCanvas");
-        const agentCanvas = document.getElementById("agentCanvas");
+        const btnAuto = document.getElementById("btnAuto");
+        const btnInteractive = document.getElementById("btnInteractive");
+        const readoutTarget = document.getElementById("readoutTarget");
+        const readoutActual = document.getElementById("readoutActual");
+        const readoutErrorVal = document.getElementById("readoutErrorVal");
 
-        if (!grid || !mobileCanvas || !armCanvas || !agentCanvas) return;
+        let width = 640;
+        let height = 240;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-        const mCtx = mobileCanvas.getContext("2d");
-        const aCtx = armCanvas.getContext("2d");
-        const vCtx = agentCanvas.getContext("2d");
-        if (!mCtx || !aCtx || !vCtx) return;
+        const target = { x: 0.35, y: 0.18 };
+        const agent = { x: -0.45, y: -0.25, vx: 0, vy: 0 };
+        const trail = [];
+        const MAX_TRAIL = 48;
 
-        const mobilePhasePill = document.getElementById("mobilePhasePill");
-        const mobileErrInline = document.getElementById("mobileErrInline");
-        const sysReadoutMobile = document.getElementById("sysReadoutMobile");
-        const armPoseInline = document.getElementById("armPoseInline");
-        const sysReadoutArm = document.getElementById("sysReadoutArm");
-        const agentStagePill = document.getElementById("agentStagePill");
-        const sysReadoutAgent = document.getElementById("sysReadoutAgent");
+        let mode = "auto";
+        let autoTime = 0;
+        let lastTime = performance.now();
+
+        function setMode(nextMode) {
+          mode = nextMode;
+          if (btnAuto) btnAuto.classList.toggle("active", mode === "auto");
+          if (btnInteractive) btnInteractive.classList.toggle("active", mode === "interactive");
+        }
+
+        if (btnAuto) btnAuto.addEventListener("click", function () { setMode("auto"); });
+        if (btnInteractive) btnInteractive.addEventListener("click", function () { setMode("interactive"); });
+
+        function resizeCanvas() {
+          const rect = wrap.getBoundingClientRect();
+          width = rect.width > 0 ? rect.width : (wrap.clientWidth || 640);
+          height = rect.height > 0 ? rect.height : (wrap.clientHeight || 240);
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.max(1, Math.floor(width * dpr));
+          canvas.height = Math.max(1, Math.floor(height * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function toCanvasX(nx) { return width * 0.5 + nx * (width * 0.42); }
+        function toCanvasY(ny) { return height * 0.5 - ny * (height * 0.38); }
+
+        function handlePointer(clientX, clientY) {
+          setMode("interactive");
+          const rect = canvas.getBoundingClientRect();
+          const px = clientX - rect.left;
+          const py = clientY - rect.top;
+          target.x = Math.max(-1, Math.min(1, (px - width * 0.5) / (width * 0.42)));
+          target.y = Math.max(-1, Math.min(1, (height * 0.5 - py) / (height * 0.38)));
+        }
+
+        canvas.addEventListener("pointermove", function (e) {
+          if (mode === "interactive" || e.buttons > 0) handlePointer(e.clientX, e.clientY);
+        });
+        canvas.addEventListener("pointerdown", function (e) {
+          handlePointer(e.clientX, e.clientY);
+        });
+
+        function formatSigned(val) {
+          const fixed = Math.abs(val) < 0.005 ? "0.00" : Math.abs(val).toFixed(2);
+          return (val < -0.005 ? "-" : "+") + fixed;
+        }
+
+        function getThemeColors() {
+          const styles = getComputedStyle(root);
+          return {
+            bg: styles.getPropertyValue("--canvas-bg").trim() || "#F6F5F0",
+            grid: styles.getPropertyValue("--canvas-grid").trim() || "rgba(20, 20, 19, 0.06)",
+            axis: styles.getPropertyValue("--canvas-axis").trim() || "rgba(20, 20, 19, 0.16)",
+            trail: styles.getPropertyValue("--canvas-trail").trim() || "rgba(18, 78, 216, 0.28)",
+            target: styles.getPropertyValue("--canvas-target").trim() || "#124ED8",
+            agent: styles.getPropertyValue("--canvas-agent").trim() || "#141413",
+            error: styles.getPropertyValue("--canvas-error").trim() || "rgba(18, 78, 216, 0.55)"
+          };
+        }
+
+        function draw(ex, ey) {
+          const c = getThemeColors();
+          ctx.clearRect(0, 0, width, height);
+          ctx.fillStyle = c.bg;
+          ctx.fillRect(0, 0, width, height);
+
+          ctx.strokeStyle = c.grid;
+          ctx.lineWidth = 1;
+          const stepX = width / 12, stepY = height / 6;
+          ctx.beginPath();
+          for (let x = stepX; x < width; x += stepX) { ctx.moveTo(x, 0); ctx.lineTo(x, height); }
+          for (let y = stepY; y < height; y += stepY) { ctx.moveTo(0, y); ctx.lineTo(width, y); }
+          ctx.stroke();
+
+          ctx.strokeStyle = c.axis;
+          ctx.beginPath();
+          ctx.moveTo(0, height * 0.5); ctx.lineTo(width, height * 0.5);
+          ctx.moveTo(width * 0.5, 0); ctx.lineTo(width * 0.5, height);
+          ctx.stroke();
+
+          const tx = toCanvasX(target.x), ty = toCanvasY(target.y);
+          const ax = toCanvasX(agent.x), ay = toCanvasY(agent.y);
+
+          if (trail.length > 1) {
+            ctx.beginPath();
+            for (let i = 0; i < trail.length; i++) {
+              const px = toCanvasX(trail[i].x), py = toCanvasY(trail[i].y);
+              if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.strokeStyle = c.trail;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = c.error;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay); ctx.lineTo(tx, ty);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.strokeStyle = c.target;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.arc(tx, ty, 7, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(tx - 11, ty); ctx.lineTo(tx - 4, ty);
+          ctx.moveTo(tx + 4, ty); ctx.lineTo(tx + 11, ty);
+          ctx.moveTo(tx, ty - 11); ctx.lineTo(tx, ty - 4);
+          ctx.moveTo(tx, ty + 4); ctx.lineTo(tx, ty + 11);
+          ctx.stroke();
+
+          ctx.fillStyle = c.agent;
+          ctx.beginPath();
+          ctx.arc(ax, ay, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          const errNorm = Math.hypot(ex, ey);
+          if (readoutTarget) readoutTarget.textContent = "(" + formatSigned(target.x) + ", " + formatSigned(target.y) + ")";
+          if (readoutActual) readoutActual.textContent = "(" + formatSigned(agent.x) + ", " + formatSigned(agent.y) + ")";
+          if (readoutErrorVal) readoutErrorVal.textContent = errNorm.toFixed(3);
+        }
+
+        function step(now) {
+          const dt = Math.min((now - lastTime) / 1000, 0.05);
+          lastTime = now;
+
+          if (mode === "auto") {
+            autoTime += dt * 0.42;
+            target.x = 0.68 * Math.sin(autoTime) * Math.cos(autoTime * 0.45);
+            target.y = 0.58 * Math.sin(autoTime * 0.72 + 0.6);
+          }
+
+          const ex = target.x - agent.x;
+          const ey = target.y - agent.y;
+          const kp = 26.0, kd = 2.0 * Math.sqrt(kp);
+          agent.vx += (kp * ex - kd * agent.vx) * dt;
+          agent.vy += (kp * ey - kd * agent.vy) * dt;
+          agent.x += agent.vx * dt;
+          agent.y += agent.vy * dt;
+
+          trail.push({ x: agent.x, y: agent.y });
+          if (trail.length > MAX_TRAIL) trail.shift();
+
+          draw(ex, ey);
+          requestAnimationFrame(step);
+        }
+
+        resizeCanvas();
+        requestAnimationFrame(step);
+        window.addEventListener("resize", resizeCanvas);
+        document.addEventListener("DOMContentLoaded", resizeCanvas);
+        window.addEventListener("load", resizeCanvas);
+        if (typeof ResizeObserver !== "undefined") {
+          const ro = new ResizeObserver(resizeCanvas);
+          ro.observe(wrap);
+        }
+      })();
+    } catch (e) {}
+
+    /* -------------------------------------------------------------------------
+       MODULE 6: FIG. 04 — FOCUS AREAS IN ACTION (3-PANEL TRIPTYCH)
+       (01 Embodied Perception, 02 Sim-to-Real Transfer, 03 Physical Agentic Loop)
+       ------------------------------------------------------------------------- */
+    try {
+      (function () {
+        "use strict";
+        const root = document.documentElement;
+        const grid = document.getElementById("fig4Grid");
+        const playPauseBtn = document.getElementById("fig4PlayPause");
+
+        const percepPanel = document.getElementById("percepPanel");
+        const simRealPanel = document.getElementById("simRealPanel");
+        const loopPanel = document.getElementById("loopPanel");
+
+        const percepCanvas = document.getElementById("percepCanvas");
+        const simRealCanvas = document.getElementById("simRealCanvas");
+        const loopCanvas = document.getElementById("loopCanvas");
+
+        if (!grid || !percepCanvas || !simRealCanvas || !loopCanvas) return;
+
+        const pCtx = percepCanvas.getContext("2d");
+        const sCtx = simRealCanvas.getContext("2d");
+        const lCtx = loopCanvas.getContext("2d");
+        if (!pCtx || !sCtx || !lCtx) return;
+
+        const percepStatus = document.getElementById("percepStatus");
+        const simRealStatus = document.getElementById("simRealStatus");
+        const simRealErrInline = document.getElementById("simRealErrInline");
+        const loopStagePill = document.getElementById("loopStagePill");
+        const fig4Readout1 = document.getElementById("fig4Readout1");
+        const fig4Readout2 = document.getElementById("fig4Readout2");
+        const fig4Readout3 = document.getElementById("fig4Readout3");
+
+        let running = true;
+        if (playPauseBtn) {
+          playPauseBtn.addEventListener("click", function () {
+            running = !running;
+            playPauseBtn.textContent = running ? "Pause" : "Play";
+            playPauseBtn.classList.toggle("active", running);
+            playPauseBtn.setAttribute("aria-pressed", String(running));
+          });
+        }
 
         const sizes = {
-          mobile: { w: 230, h: 215 },
-          arm: { w: 230, h: 215 },
-          agent: { w: 230, h: 215 }
+          percep: { w: 240, h: 225 },
+          simReal: { w: 240, h: 225 },
+          loop: { w: 240, h: 225 }
         };
 
         function getColors() {
@@ -2065,726 +2765,394 @@
             surface: s.getPropertyValue("--bg").trim() || "#FAF9F6",
             grid: s.getPropertyValue("--canvas-grid").trim() || "rgba(20, 20, 19, 0.06)",
             axis: s.getPropertyValue("--canvas-axis").trim() || "rgba(20, 20, 19, 0.16)",
-            trail: s.getPropertyValue("--canvas-trail").trim() || "rgba(18, 78, 216, 0.28)",
             target: s.getPropertyValue("--canvas-target").trim() || "#124ED8",
             agent: s.getPropertyValue("--canvas-agent").trim() || "#141413",
-            error: s.getPropertyValue("--canvas-error").trim() || "rgba(18, 78, 216, 0.55)",
             text: s.getPropertyValue("--text-primary").trim() || "#141413",
             muted: s.getPropertyValue("--text-secondary").trim() || "#63635E",
             sec: s.getPropertyValue("--canvas-secondary").trim() || "#0891B2",
-            ter: s.getPropertyValue("--canvas-tertiary").trim() || "#059669"
+            ter: s.getPropertyValue("--canvas-tertiary").trim() || "#059669",
+            env: s.getPropertyValue("--canvas-envelope").trim() || "rgba(18, 78, 216, 0.10)"
           };
         }
 
         function sizeOne(canvas, panel, key) {
           const rect = panel.getBoundingClientRect();
-          if (rect.width <= 0 || rect.height <= 0) return;
+          const w = rect.width > 0 ? rect.width : (panel.clientWidth || 240);
+          const h = rect.height > 0 ? rect.height : (panel.clientHeight || 225);
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          sizes[key].w = rect.width;
-          sizes[key].h = rect.height;
-          canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-          canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+          sizes[key].w = w;
+          sizes[key].h = h;
+          canvas.width = Math.max(1, Math.floor(w * dpr));
+          canvas.height = Math.max(1, Math.floor(h * dpr));
           canvas.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
         function resizeAll() {
-          sizeOne(mobileCanvas, mobilePanel, "mobile");
-          sizeOne(armCanvas, armPanel, "arm");
-          sizeOne(agentCanvas, agentPanel, "agent");
+          sizeOne(percepCanvas, percepPanel, "percep");
+          sizeOne(simRealCanvas, simRealPanel, "simReal");
+          sizeOne(loopCanvas, loopPanel, "loop");
         }
 
-        function setView(view) {
-          grid.setAttribute("data-view", view);
-          tabs.forEach(function (btn) {
-            btn.classList.toggle("active", btn.getAttribute("data-view") === view);
-          });
-          requestAnimationFrame(resizeAll);
-        }
-
-        tabs.forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            setView(btn.getAttribute("data-view"));
-          });
-        });
-
-        // Clicking a panel in 'all' view focuses it (except voice agent which also triggers a pulse)
-        mobilePanel.addEventListener("click", function () {
-          if (grid.getAttribute("data-view") === "all") setView("mobile");
-        });
-        armPanel.addEventListener("click", function () {
-          if (grid.getAttribute("data-view") === "all") setView("arm");
-        });
-
-        /* --- SYSTEM 1 STATE: MOBILE ROBOT (RECTILINEAR -> CIRCULAR) --- */
-        const mob = {
-          t: 0,
-          x: -0.78,
-          y: 0.44,
-          vx: 0,
-          vy: 0,
-          heading: 0,
-          trail: []
+        /* --- Panel 1: 01 · Embodied Perception (LiDAR Sweep + Semantic Boxes) --- */
+        const percep = {
+          angle: 0,
+          targets: [
+            { x: 0.28, y: 0.34, label: "Obj A", conf: 0.96, flash: 0 },
+            { x: 0.72, y: 0.42, label: "Obj B", conf: 0.92, flash: 0 },
+            { x: 0.36, y: 0.72, label: "Edge", conf: 0.94, flash: 0 }
+          ]
         };
-        const MOB_MAX_TRAIL = 64;
 
-        // Reference path in normalized coordinates [-1, 1]:
-        // Phase A (u in [0, 0.34]): Rectilinear segment from (-0.78, 0.44) -> (0.24, 0.44)
-        // Phase B (u in [0.34, 1.0]): Circular orbit centered at (0.24, 0.04) with radius 0.40,
-        //   starting at top tangent (angle = +PI/2) and completing a full clockwise loop.
-        function getMobileRef(u) {
-          const split = 0.34;
-          const cx = 0.24;
-          const cy = 0.04;
-          const r = 0.40;
-          if (u < split) {
-            const p = u / split;
-            return {
-              x: -0.78 + p * (cx - -0.78),
-              y: cy + r,
-              phase: "RECTILINEAR"
-            };
+        percepCanvas.addEventListener("pointerdown", function (e) {
+          const rect = percepCanvas.getBoundingClientRect();
+          const nx = Math.max(0.14, Math.min(0.86, (e.clientX - rect.left) / Math.max(1, rect.width)));
+          const ny = Math.max(0.22, Math.min(0.80, (e.clientY - rect.top) / Math.max(1, rect.height)));
+          if (percep.targets.length < 4) {
+            percep.targets.push({ x: nx, y: ny, label: "New", conf: 0.95, flash: 1 });
           } else {
-            const p = (u - split) / (1 - split);
-            const angle = Math.PI * 0.5 - p * Math.PI * 2;
-            return {
-              x: cx + r * Math.cos(angle),
-              y: cy + r * Math.sin(angle),
-              phase: "CIRCULAR"
-            };
+            percep.targets[percep.targets.length - 1] = { x: nx, y: ny, label: "Target", conf: 0.97, flash: 1 };
           }
-        }
-
-        function drawMobile(dt, c) {
-          const w = sizes.mobile.w;
-          const h = sizes.mobile.h;
-          if (w <= 0 || h <= 0) return;
-
-          mob.t = (mob.t + dt * 0.125) % 1;
-          const ref = getMobileRef(mob.t);
-
-          // Reset trail cleanly when looping back to rectilinear start
-          if (mob.t < 0.015 && mob.trail.length > 10) {
-            mob.x = ref.x;
-            mob.y = ref.y;
-            mob.vx = 0;
-            mob.vy = 0;
-            mob.trail.length = 0;
-          }
-
-          // Critically damped PD tracking controller
-          const ex = ref.x - mob.x;
-          const ey = ref.y - mob.y;
-          const kp = 28.0;
-          const kd = 2.0 * Math.sqrt(kp);
-          mob.vx += (kp * ex - kd * mob.vx) * dt;
-          mob.vy += (kp * ey - kd * mob.vy) * dt;
-          mob.x += mob.vx * dt;
-          mob.y += mob.vy * dt;
-
-          const speed = Math.hypot(mob.vx, mob.vy);
-          if (speed > 0.02) {
-            mob.heading = Math.atan2(-mob.vy, mob.vx);
-          }
-
-          mob.trail.push({ x: mob.x, y: mob.y });
-          if (mob.trail.length > MOB_MAX_TRAIL) mob.trail.shift();
-
-          const scale = Math.min(w * 0.44, h * 0.42);
-          const ox = w * 0.50;
-          const oy = h * 0.54;
-          const px = function (nx) { return ox + nx * scale; };
-          const py = function (ny) { return oy - ny * scale; };
-
-          mCtx.clearRect(0, 0, w, h);
-          mCtx.fillStyle = c.bg;
-          mCtx.fillRect(0, 0, w, h);
-
-          // Subtle coordinate grid
-          mCtx.strokeStyle = c.grid;
-          mCtx.lineWidth = 1;
-          const gStep = Math.max(22, Math.min(w, h) / 7);
-          mCtx.beginPath();
-          for (let gx = gStep; gx < w; gx += gStep) {
-            mCtx.moveTo(gx, 0);
-            mCtx.lineTo(gx, h);
-          }
-          for (let gy = gStep; gy < h; gy += gStep) {
-            mCtx.moveTo(0, gy);
-            mCtx.lineTo(w, gy);
-          }
-          mCtx.stroke();
-
-          // Planned reference path: Rectilinear segment + Circular orbit
-          mCtx.save();
-          mCtx.setLineDash([4, 4]);
-          mCtx.strokeStyle = c.axis;
-          mCtx.lineWidth = 1.25;
-          mCtx.beginPath();
-          mCtx.moveTo(px(-0.78), py(0.44));
-          mCtx.lineTo(px(0.24), py(0.44));
-          mCtx.stroke();
-
-          mCtx.beginPath();
-          mCtx.arc(px(0.24), py(0.04), 0.40 * scale, 0, Math.PI * 2);
-          mCtx.stroke();
-          mCtx.restore();
-
-          // Motion trail
-          if (mob.trail.length > 1) {
-            mCtx.beginPath();
-            for (let i = 0; i < mob.trail.length; i++) {
-              const tx = px(mob.trail[i].x);
-              const ty = py(mob.trail[i].y);
-              if (i === 0) mCtx.moveTo(tx, ty);
-              else mCtx.lineTo(tx, ty);
-            }
-            mCtx.strokeStyle = c.trail;
-            mCtx.lineWidth = 1.6;
-            mCtx.stroke();
-          }
-
-          const rx = px(mob.x);
-          const ry = py(mob.y);
-          const tx = px(ref.x);
-          const ty = py(ref.y);
-
-          // Dashed tracking error vector ε_x
-          mCtx.save();
-          mCtx.setLineDash([3, 3]);
-          mCtx.strokeStyle = c.error;
-          mCtx.lineWidth = 1.2;
-          mCtx.beginPath();
-          mCtx.moveTo(rx, ry);
-          mCtx.lineTo(tx, ty);
-          mCtx.stroke();
-          mCtx.restore();
-
-          // Target reticle
-          mCtx.strokeStyle = c.target;
-          mCtx.lineWidth = 1.2;
-          mCtx.beginPath();
-          mCtx.arc(tx, ty, 5.5, 0, Math.PI * 2);
-          mCtx.stroke();
-          mCtx.beginPath();
-          mCtx.moveTo(tx - 8.5, ty);
-          mCtx.lineTo(tx - 3, ty);
-          mCtx.moveTo(tx + 3, ty);
-          mCtx.lineTo(tx + 8.5, ty);
-          mCtx.moveTo(tx, ty - 8.5);
-          mCtx.lineTo(tx, ty - 3);
-          mCtx.moveTo(tx, ty + 3);
-          mCtx.lineTo(tx, ty + 8.5);
-          mCtx.stroke();
-
-          // Top-down compact small-scale mobile robot
-          mCtx.save();
-          mCtx.translate(rx, ry);
-          mCtx.rotate(mob.heading);
-
-          // 4 wheels
-          mCtx.fillStyle = c.agent;
-          mCtx.fillRect(-9, -9.5, 6.5, 2.6);
-          mCtx.fillRect(2.5, -9.5, 6.5, 2.6);
-          mCtx.fillRect(-9, 6.9, 6.5, 2.6);
-          mCtx.fillRect(2.5, 6.9, 6.5, 2.6);
-
-          // Chassis body
-          mCtx.fillStyle = c.surface;
-          mCtx.strokeStyle = c.agent;
-          mCtx.lineWidth = 1.35;
-          mCtx.beginPath();
-          mCtx.roundRect(-11, -7.2, 22, 14.4, 3);
-          mCtx.fill();
-          mCtx.stroke();
-
-          // LiDAR dome ring
-          mCtx.strokeStyle = c.target;
-          mCtx.lineWidth = 1.1;
-          mCtx.beginPath();
-          mCtx.arc(1, 0, 4.2, 0, Math.PI * 2);
-          mCtx.stroke();
-
-          // Heading indicator chevron
-          mCtx.fillStyle = c.target;
-          mCtx.beginPath();
-          mCtx.moveTo(11.5, 0);
-          mCtx.lineTo(7.5, -2.5);
-          mCtx.lineTo(7.5, 2.5);
-          mCtx.closePath();
-          mCtx.fill();
-          mCtx.restore();
-
-          // Update readouts
-          const errVal = Math.hypot(ex, ey).toFixed(3);
-          if (mobilePhasePill) mobilePhasePill.textContent = ref.phase;
-          if (mobileErrInline) mobileErrInline.textContent = errVal;
-          if (sysReadoutMobile) {
-            const labelPhase = ref.phase === "RECTILINEAR" ? "Rectilinear" : "Circular";
-            sysReadoutMobile.innerHTML = labelPhase + ' &middot; &Vert;<span class="math-ex">&epsilon;<sub>x</sub></span>&Vert; = ' + errVal;
-          }
-        }
-
-        /* --- SYSTEM 2 STATE: 6-DOF ARTICULATED ROBOTIC ARM --- */
-        const arm = {
-          t: 0,
-          interactive: false,
-          userTarget: { x: 0.35, y: 0.25, z: 0.32 },
-          ee: { x: 0.35, y: 0.25, z: 0.32, vx: 0, vy: 0, vz: 0 },
-          trail: []
-        };
-        const ARM_MAX_TRAIL = 36;
-
-        armCanvas.addEventListener("pointermove", function (e) {
-          if (grid.getAttribute("data-view") === "arm" || e.buttons > 0) {
-            const rect = armCanvas.getBoundingClientRect();
-            const nx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 1.4;
-            const ny = (0.55 - (e.clientY - rect.top) / Math.max(1, rect.height)) * 1.2;
-            arm.interactive = true;
-            arm.userTarget.x = Math.max(-0.55, Math.min(0.62, nx));
-            arm.userTarget.y = Math.max(-0.45, Math.min(0.45, nx * 0.55));
-            arm.userTarget.z = Math.max(0.08, Math.min(0.72, 0.36 + ny * 0.5));
+          if (fig4Readout1) {
+            fig4Readout1.textContent = "RGB+Depth · " + percep.targets.length + " Targets · 4.2 W";
           }
         });
-        armCanvas.addEventListener("pointerleave", function () {
-          arm.interactive = false;
-        });
 
-        function project3D(x, y, z, cx, cy, scale) {
-          // Clean isometric-style 3D projection
-          const isoX = (x - y * 0.72) * scale;
-          const isoY = ((x * 0.32 + y * 0.36) - z * 0.92) * scale;
-          return { x: cx + isoX, y: cy + isoY };
-        }
-
-        function drawArm(dt, c) {
-          const w = sizes.arm.w;
-          const h = sizes.arm.h;
+        function drawPercep(dt, c) {
+          const w = sizes.percep.w, h = sizes.percep.h;
           if (w <= 0 || h <= 0) return;
 
-          arm.t += dt * 0.85;
-
-          const ref = arm.interactive
-            ? arm.userTarget
-            : {
-                x: 0.42 * Math.cos(arm.t * 0.75) + 0.14,
-                y: 0.36 * Math.sin(arm.t * 0.95),
-                z: 0.42 + 0.20 * Math.sin(arm.t * 1.35)
-              };
-
-          // Smooth 3D PD tracking for end-effector
-          const kp = 22.0;
-          const kd = 2.0 * Math.sqrt(kp);
-          arm.ee.vx += (kp * (ref.x - arm.ee.x) - kd * arm.ee.vx) * dt;
-          arm.ee.vy += (kp * (ref.y - arm.ee.y) - kd * arm.ee.vy) * dt;
-          arm.ee.vz += (kp * (ref.z - arm.ee.z) - kd * arm.ee.vz) * dt;
-          arm.ee.x += arm.ee.vx * dt;
-          arm.ee.y += arm.ee.vy * dt;
-          arm.ee.z += arm.ee.vz * dt;
-
-          arm.trail.push({ x: arm.ee.x, y: arm.ee.y, z: arm.ee.z });
-          if (arm.trail.length > ARM_MAX_TRAIL) arm.trail.shift();
-
-          const scale = Math.min(w, h) * 0.62;
-          const cx = w * 0.46;
-          const cy = h * 0.70;
-          const proj = function (x, y, z) { return project3D(x, y, z, cx, cy, scale); };
-
-          aCtx.clearRect(0, 0, w, h);
-          aCtx.fillStyle = c.bg;
-          aCtx.fillRect(0, 0, w, h);
-
-          // Subtle 3D workspace floor grid
-          aCtx.strokeStyle = c.grid;
-          aCtx.lineWidth = 1;
-          for (let g = -0.6; g <= 0.61; g += 0.3) {
-            const p1 = proj(g, -0.6, 0);
-            const p2 = proj(g, 0.6, 0);
-            aCtx.beginPath();
-            aCtx.moveTo(p1.x, p1.y);
-            aCtx.lineTo(p2.x, p2.y);
-            aCtx.stroke();
-
-            const q1 = proj(-0.6, g, 0);
-            const q2 = proj(0.6, g, 0);
-            aCtx.beginPath();
-            aCtx.moveTo(q1.x, q1.y);
-            aCtx.lineTo(q2.x, q2.y);
-            aCtx.stroke();
+          if (dt > 0) {
+            percep.angle = (percep.angle + dt * 1.9) % (Math.PI * 2);
           }
 
-          // Coordinate axes (x, y, z)
-          const orig = proj(0, 0, 0);
-          const axX = proj(0.72, 0, 0);
-          const axY = proj(0, 0.72, 0);
-          const axZ = proj(0, 0, 0.78);
+          const cx = w * 0.5, cy = h * 0.54;
+          const maxR = Math.min(w, h) * 0.38;
 
-          aCtx.strokeStyle = c.axis;
-          aCtx.lineWidth = 1;
-          [axX, axY, axZ].forEach(function (end) {
-            aCtx.beginPath();
-            aCtx.moveTo(orig.x, orig.y);
-            aCtx.lineTo(end.x, end.y);
-            aCtx.stroke();
+          pCtx.clearRect(0, 0, w, h);
+          pCtx.fillStyle = c.bg;
+          pCtx.fillRect(0, 0, w, h);
+
+          // Concentric range rings
+          pCtx.strokeStyle = c.grid;
+          pCtx.lineWidth = 1;
+          [0.35, 0.68, 1.0].forEach(function (f) {
+            pCtx.beginPath();
+            pCtx.arc(cx, cy, maxR * f, 0, Math.PI * 2);
+            pCtx.stroke();
           });
 
-          aCtx.fillStyle = c.muted;
-          aCtx.font = "italic 10px 'STIX Two Text', Georgia, serif";
-          aCtx.fillText("x", axX.x + 3, axX.y + 3);
-          aCtx.fillText("y", axY.x - 10, axY.y + 4);
-          aCtx.fillText("z", axZ.x + 3, axZ.y - 2);
+          // Crosshair axes
+          pCtx.strokeStyle = c.axis;
+          pCtx.beginPath();
+          pCtx.moveTo(cx - maxR, cy); pCtx.lineTo(cx + maxR, cy);
+          pCtx.moveTo(cx, cy - maxR); pCtx.lineTo(cx, cy + maxR);
+          pCtx.stroke();
 
-          // 3D End-effector trail
-          if (arm.trail.length > 1) {
-            aCtx.beginPath();
-            for (let i = 0; i < arm.trail.length; i++) {
-              const tp = proj(arm.trail[i].x, arm.trail[i].y, arm.trail[i].z);
-              if (i === 0) aCtx.moveTo(tp.x, tp.y);
-              else aCtx.lineTo(tp.x, tp.y);
-            }
-            aCtx.strokeStyle = c.trail;
-            aCtx.lineWidth = 1.4;
-            aCtx.stroke();
-          }
+          // Rotating LiDAR / depth radar wedge
+          pCtx.save();
+          pCtx.fillStyle = c.env;
+          pCtx.beginPath();
+          pCtx.moveTo(cx, cy);
+          pCtx.arc(cx, cy, maxR, percep.angle - 0.55, percep.angle);
+          pCtx.closePath();
+          pCtx.fill();
 
-          // Analytic 2-link IK in base yaw plane for J1 (base), J2 (shoulder), J3 (elbow), J4-J6 (wrist)
-          const baseZ = 0.14;
-          const yaw = Math.atan2(arm.ee.y, arm.ee.x);
-          const rHoriz = Math.hypot(arm.ee.x, arm.ee.y);
-          const dz = arm.ee.z - baseZ;
-          const L1 = 0.44;
-          const L2 = 0.40;
-          const dist = Math.min(L1 + L2 - 0.02, Math.max(0.12, Math.hypot(rHoriz, dz)));
-          const cosA = Math.max(-1, Math.min(1, (L1 * L1 + dist * dist - L2 * L2) / (2 * L1 * dist)));
-          const elev = Math.atan2(dz, rHoriz) + Math.acos(cosA);
+          pCtx.strokeStyle = c.target;
+          pCtx.lineWidth = 1.4;
+          pCtx.beginPath();
+          pCtx.moveTo(cx, cy);
+          pCtx.lineTo(cx + Math.cos(percep.angle) * maxR, cy + Math.sin(percep.angle) * maxR);
+          pCtx.stroke();
+          pCtx.restore();
 
-          const elbowR = L1 * Math.cos(elev);
-          const elbow = {
-            x: elbowR * Math.cos(yaw),
-            y: elbowR * Math.sin(yaw),
-            z: baseZ + L1 * Math.sin(elev)
-          };
+          // Sensor origin node
+          pCtx.fillStyle = c.agent;
+          pCtx.beginPath();
+          pCtx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+          pCtx.fill();
 
-          const pBase0 = proj(0, 0, 0);
-          const pShoulder = proj(0, 0, baseZ);
-          const pElbow = proj(elbow.x, elbow.y, elbow.z);
-          const pWrist = proj(arm.ee.x, arm.ee.y, arm.ee.z);
-          const pTarget = proj(ref.x, ref.y, ref.z);
+          // Semantic bounding boxes
+          percep.targets.forEach(function (t) {
+            const tx = t.x * w, ty = t.y * h;
+            const ang = (Math.atan2(ty - cy, tx - cx) + Math.PI * 2) % (Math.PI * 2);
+            const diff = Math.abs(ang - percep.angle);
+            if (diff < 0.22 || diff > Math.PI * 2 - 0.22) t.flash = 1.0;
+            if (dt > 0) t.flash = Math.max(0.25, t.flash - dt * 0.75);
 
-          // Base pedestal (J1)
-          aCtx.fillStyle = c.surface;
-          aCtx.strokeStyle = c.agent;
-          aCtx.lineWidth = 1.4;
-          aCtx.beginPath();
-          aCtx.ellipse(pBase0.x, pBase0.y, 13, 6, 0, 0, Math.PI * 2);
-          aCtx.fill();
-          aCtx.stroke();
+            const bw = 26, bh = 20;
+            pCtx.save();
+            pCtx.strokeStyle = t.flash > 0.65 ? c.target : c.sec;
+            pCtx.lineWidth = t.flash > 0.65 ? 1.5 : 1.1;
+            pCtx.strokeRect(tx - bw / 2, ty - bh / 2, bw, bh);
 
-          // Turret column
-          aCtx.strokeStyle = c.agent;
-          aCtx.lineWidth = 4.2;
-          aCtx.lineCap = "round";
-          aCtx.beginPath();
-          aCtx.moveTo(pBase0.x, pBase0.y - 2);
-          aCtx.lineTo(pShoulder.x, pShoulder.y);
-          aCtx.stroke();
+            // Corner ticks
+            pCtx.fillStyle = c.target;
+            pCtx.beginPath();
+            pCtx.arc(tx, ty, 2.2, 0, Math.PI * 2);
+            pCtx.fill();
 
-          // Upper arm & Forearm links
-          aCtx.lineWidth = 3.4;
-          aCtx.beginPath();
-          aCtx.moveTo(pShoulder.x, pShoulder.y);
-          aCtx.lineTo(pElbow.x, pElbow.y);
-          aCtx.lineTo(pWrist.x, pWrist.y);
-          aCtx.stroke();
-
-          // Joints J2, J3, J4-J6
-          [pShoulder, pElbow].forEach(function (jp) {
-            aCtx.fillStyle = c.surface;
-            aCtx.strokeStyle = c.agent;
-            aCtx.lineWidth = 1.5;
-            aCtx.beginPath();
-            aCtx.arc(jp.x, jp.y, 4.2, 0, Math.PI * 2);
-            aCtx.fill();
-            aCtx.stroke();
+            pCtx.fillStyle = c.text;
+            pCtx.font = "9px 'STIX Two Text', Georgia, serif";
+            pCtx.textAlign = "center";
+            pCtx.fillText(t.label, tx, ty - bh / 2 - 4);
+            pCtx.restore();
           });
 
-          // Spherical wrist + 2-finger gripper + 6-DoF orientation triad (roll, pitch, yaw)
-          const roll = Math.sin(arm.t * 1.1) * 0.7;
-          const pitch = Math.cos(arm.t * 0.85) * 0.55;
-          const yawDeg = Math.round((yaw * 180) / Math.PI);
-          const rollDeg = Math.round((roll * 180) / Math.PI);
-          const pitchDeg = Math.round((pitch * 180) / Math.PI);
+          if (percepStatus) percepStatus.textContent = "LOCKED · " + percep.targets.length;
+        }
 
-          // Local 3-axis end-effector triad
-          const tLen = 13;
-          const tx1 = pWrist.x + Math.cos(roll) * tLen;
-          const ty1 = pWrist.y + Math.sin(roll) * tLen * 0.6;
-          const tx2 = pWrist.x - Math.sin(pitch) * tLen * 0.75;
-          const ty2 = pWrist.y - Math.cos(pitch) * tLen;
+        /* --- Panel 2: 02 · Sim-to-Real Transfer (Waveform + ±εₓ Envelope) --- */
+        const simReal = {
+          t: 0,
+          disturb: 0,
+          disturbVel: 0,
+          history: []
+        };
+        const SR_POINTS = 72;
+        for (let i = 0; i < SR_POINTS; i++) {
+          const u = i * 0.08;
+          const simVal = Math.sin(u) * 0.52 + Math.sin(u * 2.1) * 0.16;
+          simReal.history.push({ sim: simVal, real: simVal });
+        }
 
-          aCtx.lineWidth = 1.3;
-          aCtx.strokeStyle = c.target;
-          aCtx.beginPath();
-          aCtx.moveTo(pWrist.x, pWrist.y);
-          aCtx.lineTo(tx1, ty1);
-          aCtx.stroke();
+        simRealCanvas.addEventListener("pointerdown", function () {
+          simReal.disturb = (Math.random() > 0.5 ? 1 : -1) * 0.42;
+          simReal.disturbVel = 0;
+        });
 
-          aCtx.strokeStyle = c.ter;
-          aCtx.beginPath();
-          aCtx.moveTo(pWrist.x, pWrist.y);
-          aCtx.lineTo(tx2, ty2);
-          aCtx.stroke();
+        function drawSimReal(dt, c) {
+          const w = sizes.simReal.w, h = sizes.simReal.h;
+          if (w <= 0 || h <= 0) return;
 
-          // Precision 2-finger gripper
-          aCtx.strokeStyle = c.agent;
-          aCtx.lineWidth = 1.5;
-          aCtx.beginPath();
-          aCtx.moveTo(pWrist.x - 3, pWrist.y - 3);
-          aCtx.lineTo(pWrist.x + 5, pWrist.y - 6);
-          aCtx.moveTo(pWrist.x - 3, pWrist.y + 3);
-          aCtx.lineTo(pWrist.x + 5, pWrist.y + 6);
-          aCtx.stroke();
+          if (dt > 0) {
+            simReal.t += dt * 2.2;
+            // Critically damped disturbance recovery
+            const kp = 18.0, kd = 2.0 * Math.sqrt(kp);
+            const acc = -kp * simReal.disturb - kd * simReal.disturbVel;
+            simReal.disturbVel += acc * dt;
+            simReal.disturb += simReal.disturbVel * dt;
 
-          aCtx.fillStyle = c.target;
-          aCtx.beginPath();
-          aCtx.arc(pWrist.x, pWrist.y, 3.2, 0, Math.PI * 2);
-          aCtx.fill();
+            const simVal = Math.sin(simReal.t) * 0.50 + Math.sin(simReal.t * 2.1) * 0.15;
+            const realVal = simVal + simReal.disturb + Math.sin(simReal.t * 5.3) * 0.014;
+            simReal.history.push({ sim: simVal, real: realVal });
+            if (simReal.history.length > SR_POINTS) simReal.history.shift();
+          }
 
-          // Dashed tracking error vector ε_x
-          aCtx.save();
-          aCtx.setLineDash([3, 3]);
-          aCtx.strokeStyle = c.error;
-          aCtx.lineWidth = 1.15;
-          aCtx.beginPath();
-          aCtx.moveTo(pWrist.x, pWrist.y);
-          aCtx.lineTo(pTarget.x, pTarget.y);
-          aCtx.stroke();
-          aCtx.restore();
+          const padX = 14, midY = h * 0.54, ampY = h * 0.28;
+          const epsBand = 0.18 * ampY;
 
-          // 3D Target Reticle
-          aCtx.strokeStyle = c.target;
-          aCtx.lineWidth = 1.15;
-          aCtx.beginPath();
-          aCtx.arc(pTarget.x, pTarget.y, 4.8, 0, Math.PI * 2);
-          aCtx.stroke();
+          sCtx.clearRect(0, 0, w, h);
+          sCtx.fillStyle = c.bg;
+          sCtx.fillRect(0, 0, w, h);
 
-          // Update readouts
-          const posStr = "(" + arm.ee.x.toFixed(2) + ", " + arm.ee.y.toFixed(2) + ", " + arm.ee.z.toFixed(2) + ")";
-          if (armPoseInline) armPoseInline.textContent = posStr;
-          if (sysReadoutArm) {
-            sysReadoutArm.textContent = posStr + " · (" + rollDeg + "°, " + pitchDeg + "°, " + yawDeg + "°)";
+          // Grid
+          sCtx.strokeStyle = c.grid;
+          sCtx.lineWidth = 1;
+          sCtx.beginPath();
+          for (let y = h * 0.24; y <= h * 0.84; y += h * 0.15) {
+            sCtx.moveTo(0, y); sCtx.lineTo(w, y);
+          }
+          sCtx.stroke();
+
+          // Center axis
+          sCtx.strokeStyle = c.axis;
+          sCtx.beginPath();
+          sCtx.moveTo(0, midY); sCtx.lineTo(w, midY);
+          sCtx.stroke();
+
+          const dx = (w - padX * 2) / (SR_POINTS - 1);
+
+          // Shaded ±ε_x safety envelope around Sim Policy
+          sCtx.fillStyle = c.env;
+          sCtx.beginPath();
+          for (let i = 0; i < simReal.history.length; i++) {
+            const x = padX + i * dx;
+            const y = midY - simReal.history[i].sim * ampY - epsBand;
+            if (i === 0) sCtx.moveTo(x, y); else sCtx.lineTo(x, y);
+          }
+          for (let i = simReal.history.length - 1; i >= 0; i--) {
+            const x = padX + i * dx;
+            const y = midY - simReal.history[i].sim * ampY + epsBand;
+            sCtx.lineTo(x, y);
+          }
+          sCtx.closePath();
+          sCtx.fill();
+
+          // Dashed Sim Policy curve
+          sCtx.save();
+          sCtx.setLineDash([4, 3]);
+          sCtx.strokeStyle = c.muted;
+          sCtx.lineWidth = 1.25;
+          sCtx.beginPath();
+          for (let i = 0; i < simReal.history.length; i++) {
+            const x = padX + i * dx;
+            const y = midY - simReal.history[i].sim * ampY;
+            if (i === 0) sCtx.moveTo(x, y); else sCtx.lineTo(x, y);
+          }
+          sCtx.stroke();
+          sCtx.restore();
+
+          // Solid Real Hardware curve
+          sCtx.strokeStyle = c.target;
+          sCtx.lineWidth = 1.7;
+          sCtx.beginPath();
+          for (let i = 0; i < simReal.history.length; i++) {
+            const x = padX + i * dx;
+            const y = midY - simReal.history[i].real * ampY;
+            if (i === 0) sCtx.moveTo(x, y); else sCtx.lineTo(x, y);
+          }
+          sCtx.stroke();
+
+          const latest = simReal.history[simReal.history.length - 1];
+          const residual = Math.abs(latest.real - latest.sim);
+          const resStr = residual.toFixed(3);
+          const bounded = residual <= 0.18;
+
+          if (simRealStatus) simRealStatus.textContent = bounded ? "BOUNDED" : "RECOVERING";
+          if (simRealErrInline) simRealErrInline.textContent = resStr;
+          if (fig4Readout2) {
+            fig4Readout2.innerHTML = '<i>&delta;</i><sub>sim&rarr;real</sub> = ' + resStr + (bounded ? ' (within &plusmn;<span class="math-ex">&epsilon;<sub>x</sub></span>)' : ' (damping)');
           }
         }
 
-        /* --- SYSTEM 3 STATE: VOICE-TO-ACTION AI AGENT --- */
-        const agent = {
-          t: 0,
-          burst: 0.4
-        };
+        /* --- Panel 3: 03 · Physical Agentic Loop (4-Node Cycle + Packets) --- */
+        const loop = { t: 0, boost: 0 };
+        const STAGES = ["Sense", "Reason", "Actuate", "Verify"];
 
-        agentPanel.addEventListener("pointerdown", function () {
-          agent.burst = 1.0;
+        loopCanvas.addEventListener("pointerdown", function () {
+          loop.t += 0.9;
+          loop.boost = 1.0;
         });
 
-        function drawAgent(dt, c) {
-          const w = sizes.agent.w;
-          const h = sizes.agent.h;
+        function drawLoop(dt, c) {
+          const w = sizes.loop.w, h = sizes.loop.h;
           if (w <= 0 || h <= 0) return;
 
-          agent.t += dt;
-          agent.burst = Math.max(0.25, agent.burst - dt * 0.55);
-
-          const cycle = (agent.t * 0.35) % 1;
-          let stage = "LISTENING";
-          let activeIdx = 0;
-          if (cycle < 0.33) {
-            stage = "LISTENING";
-            activeIdx = 0;
-          } else if (cycle < 0.66) {
-            stage = "REASONING";
-            activeIdx = cycle < 0.5 ? 1 : 2;
-          } else {
-            stage = "VISUALIZING";
-            activeIdx = 3;
+          if (dt > 0) {
+            loop.t += dt * 0.95;
+            loop.boost = Math.max(0, loop.boost - dt * 1.4);
           }
 
-          vCtx.clearRect(0, 0, w, h);
-          vCtx.fillStyle = c.bg;
-          vCtx.fillRect(0, 0, w, h);
+          const cx = w * 0.5, cy = h * 0.54;
+          const rx = Math.min(w * 0.30, 68);
+          const ry = Math.min(h * 0.25, 50);
 
-          // Subtle background grid
-          vCtx.strokeStyle = c.grid;
-          vCtx.lineWidth = 1;
-          const gStep = Math.max(22, Math.min(w, h) / 7);
-          vCtx.beginPath();
-          for (let gx = gStep; gx < w; gx += gStep) {
-            vCtx.moveTo(gx, 0);
-            vCtx.lineTo(gx, h);
-          }
-          for (let gy = gStep; gy < h; gy += gStep) {
-            vCtx.moveTo(0, gy);
-            vCtx.lineTo(w, gy);
-          }
-          vCtx.stroke();
-
-          const midY = h * 0.54;
-          const personX = w * 0.14;
-          const coreX = w * 0.48;
-          const outX = w * 0.80;
-
-          // 1. Minimalist human head-and-shoulders profile speaking (left)
-          vCtx.save();
-          vCtx.strokeStyle = c.agent;
-          vCtx.lineWidth = 1.5;
-          vCtx.lineCap = "round";
-          vCtx.lineJoin = "round";
-
-          // Head circle
-          vCtx.beginPath();
-          vCtx.arc(personX, midY - 14, 9.5, 0, Math.PI * 2);
-          vCtx.stroke();
-
-          // Shoulders arc
-          vCtx.beginPath();
-          vCtx.arc(personX, midY + 14, 16, Math.PI * 1.15, Math.PI * 1.85);
-          vCtx.stroke();
-
-          // Acoustic speech arcs radiating from speaker
-          vCtx.strokeStyle = c.target;
-          for (let a = 0; a < 3; a++) {
-            const pulse = ((agent.t * 1.4 + a * 0.33) % 1);
-            const r = 13 + pulse * 14;
-            vCtx.globalAlpha = (1 - pulse) * (0.45 + agent.burst * 0.45);
-            vCtx.lineWidth = 1.25;
-            vCtx.beginPath();
-            vCtx.arc(personX + 7, midY - 12, r, -0.45, 0.45);
-            vCtx.stroke();
-          }
-          vCtx.restore();
-
-          // 2. Live animated multi-frequency voice waveform (person -> ε_x core)
-          const waveStart = personX + 20;
-          const waveEnd = coreX - 24;
-          if (waveEnd > waveStart + 10) {
-            vCtx.save();
-            vCtx.strokeStyle = c.target;
-            vCtx.lineWidth = 1.5;
-            vCtx.beginPath();
-            const samples = 28;
-            for (let i = 0; i <= samples; i++) {
-              const u = i / samples;
-              const x = waveStart + u * (waveEnd - waveStart);
-              const env = Math.sin(u * Math.PI);
-              const amp = (8 + agent.burst * 11) * env;
-              const y =
-                midY +
-                Math.sin(u * 14 - agent.t * 8.5) * amp * 0.65 +
-                Math.sin(u * 23 - agent.t * 12.0) * amp * 0.35;
-              if (i === 0) vCtx.moveTo(x, y);
-              else vCtx.lineTo(x, y);
-            }
-            vCtx.stroke();
-            vCtx.restore();
-          }
-
-          // 3. Central ε_x Edge Agent Core
-          const pulseR = 22 + Math.sin(agent.t * 3.2) * 2.2;
-          vCtx.save();
-          vCtx.setLineDash([3, 3]);
-          vCtx.strokeStyle = c.target;
-          vCtx.globalAlpha = 0.55;
-          vCtx.lineWidth = 1.1;
-          vCtx.beginPath();
-          vCtx.arc(coreX, midY, pulseR, 0, Math.PI * 2);
-          vCtx.stroke();
-          vCtx.restore();
-
-          vCtx.fillStyle = c.surface;
-          vCtx.strokeStyle = c.target;
-          vCtx.lineWidth = 1.6;
-          vCtx.beginPath();
-          vCtx.arc(coreX, midY, 18, 0, Math.PI * 2);
-          vCtx.fill();
-          vCtx.stroke();
-
-          // ε_x glyph inside core
-          vCtx.fillStyle = c.text;
-          vCtx.font = "italic 16px 'STIX Two Text', Georgia, serif";
-          vCtx.textAlign = "center";
-          vCtx.textBaseline = "middle";
-          vCtx.fillText("ε", coreX - 3, midY - 1);
-          vCtx.fillStyle = c.target;
-          vCtx.font = "italic 10px 'STIX Two Text', Georgia, serif";
-          vCtx.fillText("x", coreX + 5.5, midY + 4);
-
-          // 4. Right side: Visualized Intent & Action Graph (Voice -> Parse -> Ground -> Act)
           const nodes = [
-            { label: "Voice", x: outX - 18, y: midY - 34 },
-            { label: "Parse", x: outX + 16, y: midY - 12 },
-            { label: "Ground", x: outX - 14, y: midY + 12 },
-            { label: "Act", x: outX + 16, y: midY + 34 }
+            { name: "Sense", x: cx, y: cy - ry },
+            { name: "Reason", x: cx + rx, y: cy },
+            { name: "Actuate", x: cx, y: cy + ry },
+            { name: "Verify", x: cx - rx, y: cy }
           ];
 
-          // Connector from core to graph
-          vCtx.strokeStyle = c.axis;
-          vCtx.lineWidth = 1.2;
-          vCtx.beginPath();
-          vCtx.moveTo(coreX + 18, midY);
-          vCtx.lineTo(nodes[0].x, nodes[0].y);
-          vCtx.moveTo(coreX + 18, midY);
-          vCtx.lineTo(nodes[2].x, nodes[2].y);
-          vCtx.stroke();
+          const phase = loop.t % 4;
+          const activeIdx = Math.floor(phase);
+          const segFrac = phase - activeIdx;
 
-          // Graph edges
-          for (let i = 0; i < nodes.length - 1; i++) {
-            vCtx.strokeStyle = i < activeIdx ? c.target : c.axis;
-            vCtx.lineWidth = i < activeIdx ? 1.5 : 1.1;
-            vCtx.beginPath();
-            vCtx.moveTo(nodes[i].x, nodes[i].y);
-            vCtx.lineTo(nodes[i + 1].x, nodes[i + 1].y);
-            vCtx.stroke();
+          lCtx.clearRect(0, 0, w, h);
+          lCtx.fillStyle = c.bg;
+          lCtx.fillRect(0, 0, w, h);
+
+          // Connecting loop path
+          lCtx.strokeStyle = c.axis;
+          lCtx.lineWidth = 1.25;
+          lCtx.beginPath();
+          for (let i = 0; i < 4; i++) {
+            const n1 = nodes[i], n2 = nodes[(i + 1) % 4];
+            lCtx.moveTo(n1.x, n1.y);
+            lCtx.lineTo(n2.x, n2.y);
           }
+          lCtx.stroke();
 
-          // Graph nodes
+          // Spokes to central hardware core
+          lCtx.save();
+          lCtx.setLineDash([2, 3]);
+          lCtx.strokeStyle = c.grid;
+          nodes.forEach(function (n) {
+            lCtx.beginPath();
+            lCtx.moveTo(cx, cy);
+            lCtx.lineTo(n.x, n.y);
+            lCtx.stroke();
+          });
+          lCtx.restore();
+
+          // Traveling signal packet along active edge
+          const pFrom = nodes[activeIdx];
+          const pTo = nodes[(activeIdx + 1) % 4];
+          const pktX = pFrom.x + (pTo.x - pFrom.x) * segFrac;
+          const pktY = pFrom.y + (pTo.y - pFrom.y) * segFrac;
+
+          lCtx.strokeStyle = c.target;
+          lCtx.lineWidth = 1.6;
+          lCtx.beginPath();
+          lCtx.moveTo(pFrom.x, pFrom.y);
+          lCtx.lineTo(pktX, pktY);
+          lCtx.stroke();
+
+          lCtx.fillStyle = c.target;
+          lCtx.beginPath();
+          lCtx.arc(pktX, pktY, 3.6 + loop.boost * 1.5, 0, Math.PI * 2);
+          lCtx.fill();
+
+          // Central hardware core + contact-constraint arc gauge
+          lCtx.fillStyle = c.surface;
+          lCtx.strokeStyle = c.target;
+          lCtx.lineWidth = 1.5;
+          lCtx.beginPath();
+          lCtx.arc(cx, cy, 17, 0, Math.PI * 2);
+          lCtx.fill();
+          lCtx.stroke();
+
+          lCtx.strokeStyle = c.ter;
+          lCtx.lineWidth = 2;
+          lCtx.beginPath();
+          lCtx.arc(cx, cy, 21, -Math.PI * 0.5, -Math.PI * 0.5 + Math.PI * (0.45 + 0.35 * Math.sin(loop.t * 1.4)));
+          lCtx.stroke();
+
+          lCtx.fillStyle = c.text;
+          lCtx.font = "italic 14px 'STIX Two Text', Georgia, serif";
+          lCtx.textAlign = "center";
+          lCtx.textBaseline = "middle";
+          lCtx.fillText("ε", cx - 2.5, cy - 1);
+          lCtx.fillStyle = c.target;
+          lCtx.font = "italic 9px 'STIX Two Text', Georgia, serif";
+          lCtx.fillText("x", cx + 5, cy + 3.5);
+
+          // 4 Stage Nodes
           nodes.forEach(function (n, idx) {
-            const isActive = idx === activeIdx;
-            const isDone = idx < activeIdx;
-            vCtx.fillStyle = isActive ? c.target : (isDone ? c.sec : c.surface);
-            vCtx.strokeStyle = isActive || isDone ? c.target : c.muted;
-            vCtx.lineWidth = 1.3;
-            vCtx.beginPath();
-            vCtx.arc(n.x, n.y, isActive ? 4.8 : 3.6, 0, Math.PI * 2);
-            vCtx.fill();
-            vCtx.stroke();
+            const isAct = idx === activeIdx;
+            lCtx.fillStyle = isAct ? c.target : c.surface;
+            lCtx.strokeStyle = isAct ? c.target : c.muted;
+            lCtx.lineWidth = 1.35;
+            lCtx.beginPath();
+            lCtx.arc(n.x, n.y, isAct ? 5.2 : 4, 0, Math.PI * 2);
+            lCtx.fill();
+            lCtx.stroke();
 
-            vCtx.fillStyle = isActive ? c.text : c.muted;
-            vCtx.font = (isActive ? "600 " : "") + "9.5px 'STIX Two Text', Georgia, serif";
-            vCtx.textAlign = "left";
-            vCtx.textBaseline = "middle";
-            vCtx.fillText(n.label, n.x + 7, n.y);
+            lCtx.fillStyle = isAct ? c.text : c.muted;
+            lCtx.font = (isAct ? "600 " : "") + "9.5px 'STIX Two Text', Georgia, serif";
+            lCtx.textAlign = "center";
+            const dy = idx === 0 ? -11 : (idx === 2 ? 12 : -11);
+            lCtx.fillText(n.name, n.x, n.y + dy);
           });
 
-          // Update readouts
-          if (agentStagePill) agentStagePill.textContent = stage;
-          if (sysReadoutAgent) {
-            sysReadoutAgent.innerHTML =
-              "Acoustic &rarr; <span class=\"math-ex\">&epsilon;<sub>x</sub></span> &rarr; " +
-              (stage === "LISTENING" ? "Listening" : stage === "REASONING" ? "Reasoning" : "Visual Action");
-          }
+          const stName = STAGES[activeIdx];
+          if (loopStagePill) loopStagePill.textContent = stName.toUpperCase();
+          if (fig4Readout3) fig4Readout3.textContent = "Stage: " + stName + " · Contact Safe";
         }
 
         let lastT = performance.now();
-        function animateSystems(now) {
-          const dt = Math.min((now - lastT) / 1000, 0.05);
+        function animateFig4(now) {
+          const dt = running ? Math.min((now - lastT) / 1000, 0.05) : 0;
           lastT = now;
           const c = getColors();
-          drawMobile(dt, c);
-          drawArm(dt, c);
-          drawAgent(dt, c);
-          requestAnimationFrame(animateSystems);
+          drawPercep(dt, c);
+          drawSimReal(dt, c);
+          drawLoop(dt, c);
+          requestAnimationFrame(animateFig4);
         }
 
         resizeAll();
-        requestAnimationFrame(animateSystems);
+        requestAnimationFrame(animateFig4);
         window.addEventListener("resize", resizeAll);
         document.addEventListener("DOMContentLoaded", resizeAll);
         window.addEventListener("load", resizeAll);
@@ -2793,7 +3161,7 @@
           ro.observe(grid);
         }
       })();
-    } catch (err) {}
+    } catch (e) {}
   </script>
 </body>
 </html>
